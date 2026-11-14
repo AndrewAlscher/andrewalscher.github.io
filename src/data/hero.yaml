@@ -1,0 +1,17 @@
+subtitle: "RESEARCHER & SOFTWARE ENGINEER"
+name: "ANDREY ALSCHER"
+icon: "srupsmbe"
+description: >-
+  I develop frameworks for deploying and managing applications.
+  My work focuses on Kubernetes, resource management,
+  and scalable scientific and machine-learning workflows.
+
+cta:
+  viewWork:
+    label: "View Work"
+    href: "#experience"
+    icon: "zhiiqoue"
+  getInTouch:
+    label: "Get in Touch"
+    href: "#contact"
+    icon: "vcdutftw"

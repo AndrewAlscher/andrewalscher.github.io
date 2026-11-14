@@ -1,7 +1,16 @@
-_site
-.sass-cache
-Gemfile.lock
-*.gem
+# build output
+dist/
+
+# dependencies
+node_modules/
+
+# astro
+.astro/
+
+# env
+.env
+.env.*
+
+# OS
 .DS_Store
-.jekyll-cache
-git-update.sh
+PRD.md
