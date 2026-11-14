@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <title>Andrey Alscher — Researcher and Software Engineer</title>
+  <desc>Cloud and distributed systems, Python, Kubernetes and .NET.</desc>
+  <rect width="1200" height="630" fill="#FAFBFC"/>
+  <rect width="16" height="630" fill="#2E5090"/>
+  <rect x="80" y="64" width="64" height="64" rx="10" fill="#2E5090"/>
+  <text x="112" y="107" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="28" font-weight="700" fill="#FFFFFF">AA</text>
+  <text x="168" y="105" font-family="DejaVu Sans Mono, monospace" font-size="19" letter-spacing="2" fill="#2E5090">RESEARCHER &amp; SOFTWARE ENGINEER</text>
+  <text x="76" y="254" font-family="DejaVu Sans, sans-serif" font-size="78" font-weight="700" letter-spacing="-3" fill="#1A1D23">Andrey Alscher</text>
+  <text x="80" y="322" font-family="DejaVu Sans, sans-serif" font-size="34" fill="#4A5060">Cloud &amp; distributed systems</text>
+  <text x="80" y="367" font-family="DejaVu Sans, sans-serif" font-size="25" fill="#4A5060">Research software · Backend engineering</text>
+  <rect x="80" y="412" width="134" height="46" rx="7" fill="#EBF0F9"/>
+  <text x="147" y="442" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="20" fill="#2E5090">Python</text>
+  <rect x="230" y="412" width="187" height="46" rx="7" fill="#EBF0F9"/>
+  <text x="323.5" y="442" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="20" fill="#2E5090">Kubernetes</text>
+  <rect x="433" y="412" width="108" height="46" rx="7" fill="#EBF0F9"/>
+  <text x="487" y="442" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="20" fill="#2E5090">.NET</text>
+  <line x1="80" y1="522" x2="1120" y2="522" stroke="#E2E5EB" stroke-width="2"/>
+  <text x="80" y="573" font-family="DejaVu Sans Mono, monospace" font-size="22" fill="#2E5090">andrewalscher.github.io</text>
+  <text x="1120" y="573" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="22" fill="#4A5060">Vienna, Austria</text>
+</svg>

@@ -1,0 +1,65 @@
+---
+import { load } from '../lib/data';
+const publications = load('publications.yaml');
+const items = publications.items || [];
+const scholar = (load('site.yaml').social || []).find((profile: any) => profile.label === 'Google Scholar');
+---
+<section id="publications" class="py-20 md:py-28 px-6 bg-surface scroll-mt-16">
+  <div class="max-w-[960px] mx-auto">
+    {(publications.label || publications.heading || publications.note) && (
+      <div class="reveal mb-10">
+        {publications.label && <p class="text-[14px] font-mono text-accent tracking-[0.12em] uppercase mb-3">{publications.label}</p>}
+        {publications.heading && (
+          <h2 class="font-display text-[32px] md:text-[44px] font-bold text-ink m-0 tracking-[-0.01em]">
+            {publications.heading}
+          </h2>
+        )}
+        {publications.note && <p class="text-[16px] text-ink-secondary mt-3 mb-0">{publications.note}</p>}
+        {scholar && (
+          <a href={scholar.url} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 mt-4 text-[15px] font-medium text-accent hover:text-accent-light no-underline">
+            Google Scholar
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6m0-6-9 9M9 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/></svg>
+            <span class="sr-only"> (opens in a new tab)</span>
+          </a>
+        )}
+      </div>
+    )}
+
+    <ol class="list-none m-0 p-0 space-y-5">
+      {items.map((publication: any) => (
+        <li class="reveal">
+          <article class="card-glow bg-surface-sunken rounded-[8px] p-6 md:p-7">
+            <div class="flex flex-wrap items-center gap-3 mb-3">
+              {publication.year && <span class="text-[13px] font-mono font-medium text-accent">{publication.year}</span>}
+              {publication.type && <span class="text-[13px] text-ink-secondary">{publication.type}</span>}
+              {publication.status && (
+                <span class:list={[
+                  'inline-block px-2.5 py-1 text-[12px] font-mono font-medium rounded',
+                  /accept/i.test(publication.status)
+                    ? 'text-accent-amber bg-accent-amber/10'
+                    : 'text-accent bg-accent-wash'
+                ]}>
+                  {publication.status}
+                </span>
+              )}
+            </div>
+            {publication.title && <h3 class="font-display text-[21px] font-bold text-ink m-0 mb-3 leading-snug">{publication.title}</h3>}
+            {publication.authors && <p class="text-[15px] text-ink-secondary m-0 mb-2">{Array.isArray(publication.authors) ? publication.authors.join(', ') : publication.authors}</p>}
+            {publication.venue && <p class="text-[15px] text-accent font-medium m-0">{publication.venue}</p>}
+            {publication.links?.length > 0 && (
+              <ul class="flex flex-wrap items-center gap-x-5 gap-y-2 list-none p-0 mt-4 mb-0">
+                {publication.links.map((link: any) => (
+                  <li>
+                    <a href={link.url} target="_blank" rel="noopener" class="text-[14px] font-medium text-accent hover:text-accent-light transition-colors no-underline">
+                      {link.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </article>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

@@ -1,5 +1,6 @@
 ---
 import { load, LI, liSrc } from '../lib/data';
+import CVActions from './CVActions.astro';
 const hero = load('hero.yaml');
 ---
 <section class="min-h-svh flex items-center px-5 md:px-6 pt-20 pb-8 md:pb-16 bg-surface">
@@ -34,6 +35,7 @@ const hero = load('hero.yaml');
             </a>
           </div>
         )}
+        <CVActions showDownload={false} />
         {hero.cta.getInTouch && (
           <a href={hero.cta.getInTouch.href} class="inline-flex items-center gap-2 px-5 py-2.5 text-ink-secondary text-[15px] sm:text-[16px] font-medium hover:text-accent transition-colors no-underline">
             {hero.cta.getInTouch.label}

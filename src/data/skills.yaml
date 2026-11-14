@@ -1,47 +1,100 @@
-label: "04 // SKILLS"
-heading: "Technical Taxonomy"
+label: "05 // SKILLS"
+heading: "Engineering & Teaching Skills"
 
+# Consolidated from the supplied LinkedIn lists and CV.
+# GCP, RabbitMQ, Prometheus, and MSTest remain supported by the earlier CV.
 categories:
-  - name: "Languages"
+  - name: "Programming languages"
     icon: "lzgmgrnn"
     items:
-      - JavaScript
-      - TypeScript
       - Python
+      - "C#"
       - SQL
-      - HTML
-      - CSS
       - Bash
 
-  - name: "Frameworks & Libraries"
+  - name: "Backend & web"
     icon: "gvtjlyjf"
     items:
-      - React
-      - Next.js
-      - Astro
-      - Svelte
-      - Node.js
-      - Express
-      - Django
-      - Tailwind CSS
+      - .NET Core
+      - REST APIs
+      - gRPC
+      - Entity Framework Core
+      - Dapper
+      - Quartz.NET
+      - HTML
 
-  - name: "DevOps & Cloud"
-    icon: "kikjlzqr"
-    items:
-      - Docker
-      - AWS
-      - Vercel
-      - Cloudflare
-      - GitHub Actions
-      - Terraform
-      - Linux
-
-  - name: "Databases & Tools"
-    icon: "xqdfobxg"
+  - name: "Data & messaging"
+    icon: "gvtjlyjf"
     items:
       - PostgreSQL
-      - Redis
+      - Microsoft SQL Server
+      - Oracle SQL
+      - MySQL
       - MongoDB
-      - SQLite
+      - Redis
+      - Apache Kafka
+      - RabbitMQ
+      - Stored Procedures
+
+  - name: "Cloud & delivery"
+    icon: "kikjlzqr"
+    items:
+      - Kubernetes
+      - Docker
+      - Containerization
+      - GCP
       - Git
-      - Figma
+      - GitLab
+      - CI/CD
+      - HashiCorp Vault
+
+  - name: "Observability & teamwork"
+    icon: "xqdfobxg"
+    items:
+      - Grafana
+      - Graylog
+      - Prometheus
+      - MSTest
+      - Code Review
+      - Agile Methodologies
+      - Kanban
+
+  - name: "Research & systems"
+    icon: "vvyxyrur"
+    items:
+      - Distributed Systems
+      - Cloud Computing
+      - Parallel Programming
+      - Resource Management
+      - Cluster Provisioning
+      - Literature Reviews
+      - Experimental Design
+
+  - name: "Writing & communication"
+    icon: "vvyxyrur"
+    items:
+      - LaTeX
+      - Academic & Technical Writing
+      - Conference Presentations
+      - Public Speaking
+      - Presentation Design
+
+  - name: "Teaching & mentoring"
+    icon: "vvyxyrur"
+    items:
+      - Higher Education Teaching
+      - Course Design
+      - Assessment Design
+      - Mentoring
+
+languages:
+  heading: "Languages"
+  items:
+    - name: "English"
+      level: "C1"
+    - name: "German"
+      level: "B1"
+    - name: "French"
+      level: "B1"
+    - name: "Russian"
+      level: "Native"

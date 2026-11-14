@@ -1,5 +1,6 @@
 ---
 import { load, LI, liSrc } from '../lib/data';
+import CVActions from './CVActions.astro';
 const site = load('site.yaml');
 const contact = load('contact.yaml');
 const social = site.social || [];
@@ -33,6 +34,12 @@ const social = site.social || [];
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="copy-icon"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="check-icon" class="hidden text-accent"><polyline points="20 6 9 17 4 12"/></svg>
         </button>
+      </div>
+    )}
+
+    {site.cv?.page && (
+      <div class="reveal delay-2 mb-8 md:mb-10">
+        <CVActions />
       </div>
     )}
 

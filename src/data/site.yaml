@@ -1,34 +1,47 @@
 # Site-wide metadata
-title: "Jane Smith - Software Engineer"
-description: "Software engineer building modern web applications. Based in San Francisco, CA."
-name: "jane smith"
-email: "hello@example.com"
+title: "Andrey Alscher — Researcher & Software Engineer"
+description: "Andrey Alscher researches cloud and distributed systems and develops research software and backend services with Python, Kubernetes, and .NET."
+name: "Andrey Alscher"
+alternateName: "Andrey Nagiyev"
+jobTitle: "Researcher and Software Engineer"
+email: "andrewalscher@gmail.com"
 lang: "en"
 ogImage: "/og.png"
 themeColor: "#2E5090"
 
+# CV viewer and download; paths are relative to the site's base URL.
+cv:
+  page: "cv/"
+  file: "cv/Andrey-Alscher-CV.pdf"
+  downloadName: "Andrey-Alscher-CV.pdf"
+  updated: "14 November 2026"
+
 # Social links
 social:
   - label: "GitHub"
-    url: "https://github.com/theserverlessdev/astro-monograph"
+    url: "https://github.com/AndrewAlscher"
     icon: "jjxzcivr"
   - label: "LinkedIn"
-    url: "https://www.linkedin.com/in/janesmith"
+    url: "https://www.linkedin.com/in/andrey-nagiyev/"
     icon: "euybrknk"
-  - label: "Blog"
-    url: "https://blog.example.com"
+  - label: "Google Scholar"
+    url: "https://scholar.google.com/citations?hl=en&user=0Xd2LjsAAAAJ"
+    icon: "vvyxyrur"
 
 # Navigation items
 nav:
   - label: "About"
     href: "#about"
     icon: "kdduutaw"
-  - label: "Work"
+  - label: "Experience"
     href: "#experience"
     icon: "zhiiqoue"
   - label: "Projects"
     href: "#projects"
     icon: "tsrgicte"
+  - label: "Publications"
+    href: "#publications"
+    icon: "vvyxyrur"
   - label: "Skills"
     href: "#skills"
     icon: "fwkrbvja"

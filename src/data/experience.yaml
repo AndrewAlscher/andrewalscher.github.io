@@ -1,43 +1,91 @@
 label: "02 // EXPERIENCE"
-heading: "Professional Trajectory"
+heading: "Research and Industry Experience"
 
 jobs:
-  - company: "Acme Corp"
-    url: "https://example.com"
-    role: "Senior Frontend Engineer"
-    location: "San Francisco, CA"
-    dateRange: "Jan 2022 &ndash; Present"
-    description: "Leading the frontend platform team. Built the design system used across 12 product teams. Migrated legacy jQuery app to React, improving performance by 40%. Mentoring junior engineers and driving technical standards."
+  - company: "University of Vienna"
+    url: "https://www.linkedin.com/school/1617918/"
+    role: "Doctoral Researcher"
+    location: "Vienna, Austria"
+    dateRange: "Mar 2022 &ndash; Present"
+    description: >-
+      Research the portability, scalability, and traceability of scientific
+      workflows and machine-learning pipelines in cloud and cluster environments.
+      Develop the Python-to-Kubernetes (PTK) framework for task-based application
+      deployment and resource management, with work on cluster provisioning,
+      task placement, and hybrid reactive autoscaling.
     tech:
-      - React
-      - TypeScript
-      - Next.js
-      - GraphQL
-      - Storybook
-      - Playwright
-
-  - company: "StartupXYZ"
-    role: "Fullstack Engineer"
-    location: "Remote"
-    dateRange: "Mar 2020 &ndash; Dec 2021"
-    description: "Employee #5. Built the core SaaS product from MVP to 10K users. Owned the entire auth system, billing integration (Stripe), and real-time notifications pipeline. Shipped features weekly in a fast-paced startup environment."
-    tech:
-      - Node.js
-      - React
-      - PostgreSQL
-      - Redis
-      - AWS
-      - Docker
-
-  - company: "TechAgency Inc"
-    role: "Junior Developer"
-    location: "New York, NY"
-    dateRange: "Jun 2018 &ndash; Feb 2020"
-    description: "Built client websites and web applications for Fortune 500 companies. Worked on e-commerce platforms handling $2M+ in monthly transactions. Introduced automated testing that reduced production bugs by 60%."
-    tech:
-      - JavaScript
-      - Vue.js
       - Python
-      - Django
-      - MySQL
-      - AWS
+      - Kubernetes
+      - Docker
+      - Cloud Computing
+      - Distributed Systems
+      - Cluster Provisioning
+      - Resource Management
+      - Autoscaling
+
+  - company: "University of Vienna"
+    url: "https://www.linkedin.com/school/1617918/"
+    role: "University Assistant"
+    location: "Vienna, Austria"
+    # Confirm the employment end date before merging; this preserves the supplied LinkedIn range.
+    dateRange: "Jan 2022 &ndash; Feb 2026"
+    description: >-
+      Taught and developed course materials for Cloud Computing and Parallel
+      Architectures and Programming Models across eight semesters, supporting
+      courses with 90+ and 150+ students per semester, respectively. Designed
+      programming assignments, labs, tests, and grading rubrics; assessed
+      student work and provided project support. Mentored a master's student
+      during a Research Semester Project.
+    tech:
+      - Higher Education Teaching
+      - Cloud Computing
+      - Parallel Programming
+      - Course Design
+      - Assessment Design
+      - Mentoring
+
+  - company: "OZON"
+    url: "https://www.linkedin.com/company/970369/"
+    role: "Back-end Developer"
+    location: "Moscow, Russia"
+    dateRange: "Oct 2019 &ndash; Nov 2021"
+    description: >-
+      Developed and maintained .NET Core services for e-commerce logistics in a
+      high-load production environment. Implemented REST and gRPC integrations,
+      asynchronous processing with Apache Kafka, and database access with
+      Entity Framework Core and Dapper. Worked on scheduled processing and
+      database migrations, improved monitoring and alerting, and contributed
+      unit tests, code reviews, and staging and production releases.
+    tech:
+      - "C#"
+      - .NET Core
+      - Apache Kafka
+      - REST / gRPC
+      - PostgreSQL / SQL Server
+      - EF Core / Dapper
+      - Docker
+      - Kubernetes
+      - CI/CD
+      - HashiCorp Vault
+      - Quartz.NET
+      - Grafana / Graylog
+
+  - company: "Luxoft"
+    url: "https://www.linkedin.com/company/5300/"
+    role: "Back-end Developer"
+    location: "Moscow, Russia"
+    dateRange: "Sep 2018 &ndash; Oct 2019"
+    description: >-
+      Developed a .NET Core banking CRM supporting loan processing for
+      medium-sized and large business clients. Translated business requirements
+      into technical tasks and implemented business logic and data access using
+      Entity Framework Core, Oracle SQL, and stored procedures. Contributed to
+      code reviews, testing, and incremental improvements within a Scrum team.
+    tech:
+      - "C#"
+      - .NET Core
+      - Entity Framework Core
+      - Oracle SQL
+      - Microsoft SQL Server
+      - Stored Procedures
+      - Code Review

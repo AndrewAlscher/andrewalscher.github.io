@@ -1,0 +1,52 @@
+label: "04 // PUBLICATIONS"
+heading: "Selected Publications"
+note: "Published as Andrey Nagiyev."
+
+# Publication status checked on 14 November 2026.
+# Update the ICPADS 2026 entry when its proceedings record is available.
+items:
+  - title: "Application-Aware Kubernetes Cluster Provisioning and Task Placement"
+    authors: "Andrey Nagiyev, Enes Bajrovic, Siegfried Benkner"
+    venue: "ICPADS"
+    year: 2026
+    type: "Conference paper"
+    status: "Accepted"
+    links:
+      - label: "Conference program"
+        url: "https://www.cloud-conf.net/icpads2026/program.html"
+
+  - title: "Provisioning of Kubernetes Clusters for Task-Based Python Applications"
+    authors: "Andrey Nagiyev, Enes Bajrovic, Siegfried Benkner"
+    venue: "ICPADS"
+    year: 2025
+    type: "Extended poster"
+    status: "Published"
+    links:
+      - label: "Paper"
+        url: "https://doi.org/10.1109/ICPADS67057.2025.11323138"
+      - label: "University record"
+        url: "https://eprints.cs.univie.ac.at/8531/"
+
+  - title: "Hybrid Reactive Autoscaling for Task-Based Pipelines on Kubernetes"
+    authors: "Andrey Nagiyev, Enes Bajrovic, Siegfried Benkner"
+    venue: "CloudCom"
+    year: 2025
+    type: "Conference paper"
+    status: "Published"
+    links:
+      - label: "Paper"
+        url: "https://doi.org/10.1109/CloudCom67567.2025.11331409"
+      - label: "University record"
+        url: "https://eprints.cs.univie.ac.at/8488/"
+
+  - title: "Python to Kubernetes: A Programming and Resource Management Framework for Compute- and Data-intensive Applications"
+    authors: "Andrey Nagiyev, Enes Bajrovic, Siegfried Benkner"
+    venue: "ICPADS"
+    year: 2024
+    type: "Conference paper"
+    status: "Published"
+    links:
+      - label: "Paper"
+        url: "https://doi.org/10.1109/ICPADS63350.2024.00069"
+      - label: "University record"
+        url: "https://eprints.cs.univie.ac.at/8174/"

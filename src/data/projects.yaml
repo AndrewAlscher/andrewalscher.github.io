@@ -1,110 +1,79 @@
 label: "03 // PROJECTS"
-heading: "Engineering Artifacts"
+heading: "PTK: Research in Practice"
 
-statuses:
-  - label: "All"
-  - label: "Live"
-    color: "#2D8A56"
-  - label: "Open Source"
-    color: "#2E5090"
-  - label: "Archived"
-    color: "#6B7280"
+# These cards describe contributions to one research framework.
+# Public code is not linked until a public PTK repository is confirmed.
+statuses: []
 
 items:
-  - title: "TaskFlow"
-    subtitle: "Team project management reimagined"
-    description: "A modern project management tool with real-time collaboration, Kanban boards, and AI-powered task prioritization. Built for small teams who want simplicity without sacrificing power."
+  - title: "Python to Kubernetes (PTK)"
+    subtitle: "Programming and deployment framework"
+    description: >-
+      My doctoral research develops PTK, a framework for task-based Python
+      applications on Kubernetes. Lightweight source-code annotations describe
+      tasks, resource needs, and deployment groupings. PTK uses this information
+      to build container images and generate deployment artifacts for scientific
+      and machine-learning workflows.
     icon: "lvrxlmju"
-    status: "Live"
+    status: "Research"
     featured: true
     links:
-      - url: "https://example.com/taskflow"
+      - label: "Paper"
+        url: "https://doi.org/10.1109/ICPADS63350.2024.00069"
         icon: "tvzjrcxe"
-        label: "Website"
-      - url: "https://github.com/janesmith/taskflow"
-        icon: "jjxzcivr"
-        label: "GitHub"
+      - label: "Research record"
+        url: "https://eprints.cs.univie.ac.at/8174/"
+        icon: "tvzjrcxe"
     tech:
-      - Next.js
-      - React
-      - Supabase
-      - Tailwind CSS
-      - Stripe
+      - Python
+      - Kubernetes
+      - Docker
+      - Workflow Deployment
 
-  - title: "DevMetrics"
-    subtitle: "Engineering team analytics dashboard"
-    description: "Dashboard that aggregates data from GitHub, Jira, and Slack to give engineering leaders visibility into team velocity, code review bottlenecks, and deployment frequency."
+  - title: "Application-Aware Cluster Provisioning"
+    subtitle: "PTK · Resource allocation and task placement"
+    description: >-
+      Extends PTK with application-aware cluster provisioning and task placement.
+      Resource requirements and data-size annotations guide the choice of
+      cluster resources and the placement of communicating tasks. The work
+      examines how co-location and node sizing affect inter-node transfers,
+      runtime, and cost in machine-learning pipelines.
     icon: "oqhqyeud"
-    status: "Live"
+    status: "Research"
     featured: true
     links:
-      - url: "https://example.com/devmetrics"
+      - label: "Extended poster"
+        url: "https://doi.org/10.1109/ICPADS67057.2025.11323138"
         icon: "tvzjrcxe"
-        label: "Website"
+      - label: "ICPADS 2026 program"
+        url: "https://www.cloud-conf.net/icpads2026/program.html"
+        icon: "tvzjrcxe"
     tech:
-      - TypeScript
-      - React
-      - D3.js
-      - Node.js
-      - PostgreSQL
+      - Kubernetes
+      - Cluster Provisioning
+      - Task Placement
+      - Data Locality
 
-  - title: "FormKit"
-    subtitle: "Headless form builder library"
-    description: "Open-source React library for building complex, multi-step forms with validation, conditional logic, and accessibility built in. 500+ GitHub stars."
+  - title: "Hybrid Reactive Autoscaling"
+    subtitle: "PTK · Coordinated horizontal and vertical scaling"
+    description: >-
+      Coordinates queue-driven horizontal scaling with reactive vertical
+      adjustments to CPU and memory for task-based pipelines on Kubernetes.
+      The controller uses utilization and queue metrics to respond to changing
+      workloads. Evaluation on a streaming machine-learning pipeline studies
+      resource use and cost while maintaining the target throughput.
     icon: "exymduqj"
-    status: "Open Source"
+    status: "Research"
     featured: true
     links:
-      - url: "https://github.com/janesmith/formkit"
-        icon: "jjxzcivr"
-        label: "GitHub"
-    tech:
-      - TypeScript
-      - React
-      - Zod
-      - Vitest
-
-  - title: "WeatherNow"
-    subtitle: "Minimal weather app with forecasts"
-    description: "Clean, fast weather app using OpenWeatherMap API. Features location search, 7-day forecasts, and beautiful weather animations. PWA with offline support."
-    icon: "btvefodi"
-    status: "Live"
-    featured: true
-    links:
-      - url: "https://example.com/weathernow"
+      - label: "Paper"
+        url: "https://doi.org/10.1109/CloudCom67567.2025.11331409"
         icon: "tvzjrcxe"
-        label: "Website"
+      - label: "Research record"
+        url: "https://eprints.cs.univie.ac.at/8488/"
+        icon: "tvzjrcxe"
     tech:
-      - Svelte
-      - TypeScript
-      - Cloudflare Workers
-
-  - title: "MarkdownBlog"
-    subtitle: "Static blog engine"
-    description: "Minimal static blog generator powered by Astro and Markdown. Features syntax highlighting, RSS feed, and automatic OG image generation."
-    icon: "fikcyfpp"
-    status: "Open Source"
-    featured: false
-    links:
-      - url: "https://github.com/janesmith/markdown-blog"
-        icon: "jjxzcivr"
-        label: "GitHub"
-    tech:
-      - Astro
-      - TypeScript
-      - MDX
-
-  - title: "PixelArt"
-    subtitle: "Browser-based pixel art editor"
-    description: "Fun weekend project. Draw pixel art in the browser with layers, animation timeline, and export to PNG/GIF. Built to learn Canvas API."
-    icon: "wsaaegar"
-    status: "Archived"
-    featured: false
-    links:
-      - url: "https://example.com/pixelart"
-        icon: "osnhctwl"
-        label: "Website"
-    tech:
-      - HTML Canvas
-      - JavaScript
-      - CSS
+      - Kubernetes
+      - Autoscaling
+      - Resource Management
+      - ML Pipelines

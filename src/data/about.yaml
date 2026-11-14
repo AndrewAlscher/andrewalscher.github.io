@@ -1,18 +1,18 @@
 label: "01 // ABOUT"
-heading: "Building things for the web"
+heading: "Research and engineering"
 
 paragraphs:
-  - 'I''m a software engineer based in <strong class="text-ink">San Francisco, CA</strong> with 5+ years of experience building web applications. I enjoy working across the stack &mdash; from pixel-perfect frontends to robust backend services.'
-  - 'Previously, I worked at <strong class="text-ink">Acme Corp</strong> leading their frontend platform team, and before that at <strong class="text-ink">StartupXYZ</strong> building their core product from scratch.'
-  - 'I write about web development on my <a href="https://blog.example.com" target="_blank" rel="noopener" class="font-medium">blog</a> and contribute to open-source projects in the React and Node.js ecosystems.'
+  - 'I am pursuing a doctorate at the <strong class="text-ink">University of Vienna</strong>, researching cloud and distributed systems. My work focuses on deploying and managing scientific and machine-learning workflows, with particular attention to Kubernetes and resource management.'
+  - 'I develop <strong class="text-ink">PTK &mdash; Python to Kubernetes</strong>, a framework for deploying and managing Python workflows on Kubernetes. Before joining the university, I developed .NET Core backend services at <strong class="text-ink">OZON</strong> and worked on banking CRM software at <strong class="text-ink">Luxoft</strong>.'
+  - 'Alongside my research, I supported university teaching across eight semesters and mentored a master''s student during a research semester. That work complemented my experience with APIs, messaging, databases, and backend development.'
 
 stats:
-  - value: "5+"
-    label: "Years of Experience"
+  - value: "PTK"
+    label: "Python to Kubernetes"
     icon: "kbtmbyzy"
-  - value: "20+"
-    label: "Projects Shipped"
+  - value: "Python"
+    label: "Kubernetes workflows"
     icon: "vbmtnozn"
-  - value: "OSS"
-    label: "Open Source Contributor"
+  - value: ".NET"
+    label: "Backend engineering"
     icon: "yvjimpju"

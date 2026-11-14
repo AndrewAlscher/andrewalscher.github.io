@@ -2,6 +2,7 @@
 import { load, LI, liSrc } from '../lib/data';
 const skills = load('skills.yaml');
 const categories = skills.categories || [];
+const spokenLanguages = Array.isArray(skills.languages?.items) ? skills.languages.items : [];
 ---
 <section id="skills" class="py-20 md:py-28 px-6 bg-surface scroll-mt-16">
   <div class="max-w-[960px] mx-auto">
@@ -34,6 +35,20 @@ const categories = skills.categories || [];
           </div>
         ))}
       </div>
+    )}
+
+    {spokenLanguages.length > 0 && (
+      <section class="reveal mt-10 border-t border-accent/20 pt-7" aria-labelledby="spoken-languages-heading">
+        <h3 id="spoken-languages-heading" class="font-mono text-[14px] font-medium text-accent uppercase tracking-[0.08em] mt-0 mb-5">{skills.languages.heading || 'Languages'}</h3>
+        <dl class="grid grid-cols-2 sm:grid-cols-4 gap-x-6 gap-y-5 m-0">
+          {spokenLanguages.map((language: any) => (
+            <div class="min-w-0">
+              <dt class="text-[15px] font-medium text-ink">{language.name}</dt>
+              <dd class="text-[14px] text-ink-tertiary font-mono m-0 mt-1">{language.level}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
     )}
   </div>
 </section>

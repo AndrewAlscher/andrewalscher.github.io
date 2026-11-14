@@ -1,20 +1,58 @@
-label: "05 // EDUCATION"
-heading: "Academic Foundation"
+label: "06 // EDUCATION"
+heading: "Education"
 
-degree: "B.S. Computer Science"
-institution: "University of California, Berkeley"
-dateRange: "2014 &ndash; 2018"
+entries:
+  - degree: "Doctoral Studies in Computer Science"
+    institution: "University of Vienna"
+    location: "Vienna, Austria"
+    dateRange: "Mar 2022 &ndash; Present"
+    completed: false
+    description: "Research on the portability, scalability, and traceability of machine-learning and scientific workflows, including resource management and cluster provisioning with Docker and Kubernetes. Work spans prototyping, evaluation, academic writing, and presentations."
+    highlights:
+      - text: "Resource management for compute- and data-intensive applications"
+        icon: "qhgmphtg"
+        featured: true
+      - text: "Python-to-Kubernetes: deployment, provisioning, and autoscaling"
+        icon: "rrbmabsx"
+        featured: false
+    technologies:
+      - Python
+      - Docker
+      - Kubernetes
+      - Apache Airflow
+      - LaTeX
 
-highlights:
-  - text: "Dean's List (6 semesters)"
-    icon: "lewtedlh"
-    featured: true
-  - text: "CS Club President"
-    icon: "zpxybbhl"
-    featured: false
-  - text: "Undergraduate Research Assistant"
-    icon: "qhgmphtg"
-    featured: false
-  - text: "TA: Intro to Algorithms"
-    icon: "rrbmabsx"
-    featured: false
+  - degree: "M.Sc. in Computer Science"
+    institution: "Bauman Moscow State Technical University"
+    location: "Moscow, Russia"
+    dateRange: "Sep 2017 &ndash; Jul 2019"
+    completed: true
+    description: "Tutored operating systems and object-oriented programming during master's studies."
+    highlights:
+      - text: "Graduated with distinction · GPA 3.88/4.0 · top 5%"
+        icon: "lewtedlh"
+        featured: true
+      - text: "Honors and academic scholarships"
+        icon: "lewtedlh"
+        featured: false
+    technologies:
+      - Neo4j
+      - Cassandra
+      - Qiskit
+      - UML
+
+  - degree: "B.Sc. in Computer Science"
+    institution: "Tomsk Polytechnic University"
+    location: "Tomsk, Russia"
+    dateRange: "Jan 2014 &ndash; Jul 2017"
+    completed: true
+    highlights:
+      - text: "Graduated with distinction · GPA 3.85/4.0 · top 5%"
+        icon: "lewtedlh"
+        featured: true
+      - text: "Honors and Russian Government scholarships"
+        icon: "lewtedlh"
+        featured: false
+    technologies:
+      - "C++"
+      - Java
