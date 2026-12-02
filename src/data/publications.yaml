@@ -2,15 +2,16 @@ label: "04 // PUBLICATIONS"
 heading: "Selected Publications"
 note: "Published as Andrey Nagiyev."
 
-# Publication status checked on 14 November 2026.
-# Update the ICPADS 2026 entry when its proceedings record is available.
+# Publication status reviewed on 28 November 2026; the ICPADS presentation was confirmed by Andrey.
+# Add the ICPADS 2026 proceedings record only when its publication details are verified.
 items:
   - title: "Application-Aware Kubernetes Cluster Provisioning and Task Placement"
     authors: "Andrey Nagiyev, Enes Bajrovic, Siegfried Benkner"
     venue: "ICPADS"
     year: 2026
     type: "Conference paper"
-    status: "Accepted"
+    status: "Accepted and presented"
+    presentation: "Presented in Tokyo on 24 November 2026."
     links:
       - label: "Conference program"
         url: "https://www.cloud-conf.net/icpads2026/program.html"

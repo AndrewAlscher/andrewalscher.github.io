@@ -8,11 +8,12 @@ jobs:
     location: "Vienna, Austria"
     dateRange: "Mar 2022 &ndash; Present"
     description: >-
-      Research the portability, scalability, and traceability of scientific
-      workflows and machine-learning pipelines in cloud and cluster environments.
-      Develop the Python-to-Kubernetes (PTK) framework for task-based application
-      deployment and resource management, with work on cluster provisioning,
-      task placement, and hybrid reactive autoscaling.
+      Develop the Python-to-Kubernetes (PTK) framework for scientific and
+      machine-learning workflows, including container-image generation and
+      Kubernetes deployment artifacts. Implement application-aware cluster
+      provisioning, task placement, and hybrid reactive autoscaling. Evaluate
+      runtime, data movement, resource use, and cost in experimental pipelines,
+      and document the workflow setup and research results.
     tech:
       - Python
       - Kubernetes
@@ -22,12 +23,13 @@ jobs:
       - Cluster Provisioning
       - Resource Management
       - Autoscaling
+      - Performance Evaluation
 
   - company: "University of Vienna"
     url: "https://www.linkedin.com/school/1617918/"
     role: "University Assistant"
     location: "Vienna, Austria"
-    # Confirm the employment end date before merging; this preserves the supplied LinkedIn range.
+    # Employment dates confirmed by Andrey; ongoing doctoral research is listed separately.
     dateRange: "Jan 2022 &ndash; Feb 2026"
     description: >-
       Taught and developed course materials for Cloud Computing and Parallel

@@ -1,11 +1,11 @@
-subtitle: "RESEARCHER & SOFTWARE ENGINEER"
+subtitle: "RESEARCH SOFTWARE ENGINEER"
 name: "ANDREY ALSCHER"
 icon: "srupsmbe"
 description: >-
-  I research cloud and distributed systems at the University of Vienna.
-  I build software with Python and Kubernetes for scientific and
-  machine-learning workflows, drawing on backend engineering experience
-  in e-commerce and banking.
+  I develop research software with Python, Docker, and Kubernetes for scientific
+  and machine-learning workflows. My doctoral research at the University of
+  Vienna focuses on portable workflow deployment and cluster resource management,
+  building on backend engineering experience in e-commerce and banking.
 
 cta:
   viewWork:

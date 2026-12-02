@@ -9,8 +9,8 @@ items:
   - title: "Python to Kubernetes (PTK)"
     subtitle: "Programming and deployment framework"
     description: >-
-      My doctoral research develops PTK, a framework for task-based Python
-      applications on Kubernetes. Lightweight source-code annotations describe
+      I develop PTK, a framework for task-based Python applications on Kubernetes.
+      Lightweight source-code annotations describe
       tasks, resource needs, and deployment groupings. PTK uses this information
       to build container images and generate deployment artifacts for scientific
       and machine-learning workflows.
@@ -33,7 +33,7 @@ items:
   - title: "Application-Aware Cluster Provisioning"
     subtitle: "PTK · Resource allocation and task placement"
     description: >-
-      Extends PTK with application-aware cluster provisioning and task placement.
+      I extended PTK with application-aware cluster provisioning and task placement.
       Resource requirements and data-size annotations guide the choice of
       cluster resources and the placement of communicating tasks. The work
       examines how co-location and node sizing affect inter-node transfers,
@@ -42,11 +42,11 @@ items:
     status: "Research"
     featured: true
     links:
-      - label: "Extended poster"
-        url: "https://doi.org/10.1109/ICPADS67057.2025.11323138"
-        icon: "tvzjrcxe"
       - label: "ICPADS 2026 program"
         url: "https://www.cloud-conf.net/icpads2026/program.html"
+        icon: "tvzjrcxe"
+      - label: "ICPADS 2025 extended poster"
+        url: "https://doi.org/10.1109/ICPADS67057.2025.11323138"
         icon: "tvzjrcxe"
     tech:
       - Kubernetes
@@ -57,11 +57,13 @@ items:
   - title: "Hybrid Reactive Autoscaling"
     subtitle: "PTK · Coordinated horizontal and vertical scaling"
     description: >-
-      Coordinates queue-driven horizontal scaling with reactive vertical
-      adjustments to CPU and memory for task-based pipelines on Kubernetes.
+      I developed a controller coordinating queue-driven horizontal scaling for
+      CPU/GPU workflows with reactive vertical adjustments to CPU and memory
+      for task-based pipelines on Kubernetes.
       The controller uses utilization and queue metrics to respond to changing
-      workloads. Evaluation on a streaming machine-learning pipeline studies
-      resource use and cost while maintaining the target throughput.
+      workloads. In the CloudCom 2025 streaming ML inference benchmark, PTK
+      maintained the target throughput at 40.6% lower hourly cost than an
+      uncoordinated HPA/VPA baseline.
     icon: "exymduqj"
     status: "Research"
     featured: true

@@ -55,6 +55,7 @@ categories:
       - Graylog
       - Prometheus
       - MSTest
+      - Unit Testing
       - Code Review
       - Agile Methodologies
       - Kanban
@@ -67,6 +68,8 @@ categories:
       - Parallel Programming
       - Resource Management
       - Cluster Provisioning
+      - Scientific Workflows
+      - Performance Evaluation
       - Literature Reviews
       - Experimental Design
 
@@ -92,8 +95,6 @@ languages:
   items:
     - name: "English"
       level: "C1"
-    - name: "German"
-      level: "B1"
     - name: "French"
       level: "B1"
     - name: "Russian"

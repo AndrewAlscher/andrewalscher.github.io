@@ -1,10 +1,10 @@
 label: "01 // ABOUT"
-heading: "Research and engineering"
+heading: "Research software in practice"
 
 paragraphs:
-  - 'I am pursuing a doctorate at the <strong class="text-ink">University of Vienna</strong>, researching cloud and distributed systems. My work focuses on deploying and managing scientific and machine-learning workflows, with particular attention to Kubernetes and resource management.'
-  - 'I develop <strong class="text-ink">PTK &mdash; Python to Kubernetes</strong>, a framework for deploying and managing Python workflows on Kubernetes. Before joining the university, I developed .NET Core backend services at <strong class="text-ink">OZON</strong> and worked on banking CRM software at <strong class="text-ink">Luxoft</strong>.'
-  - 'Alongside my research, I supported university teaching across eight semesters and mentored a master''s student during a research semester. That work complemented my experience with APIs, messaging, databases, and backend development.'
+  - 'I am pursuing a doctorate at the <strong class="text-ink">University of Vienna</strong>, researching the portability, scalability, and traceability of scientific and machine-learning workflows. My work combines software implementation with experimental evaluation of deployment, runtime, and resource use.'
+  - 'I develop <strong class="text-ink">PTK &mdash; Python to Kubernetes</strong>, a framework that turns task and resource annotations into container images and Kubernetes deployment artifacts. My research extends it with application-aware cluster provisioning, task placement, and hybrid reactive autoscaling.'
+  - 'Before my doctorate, I developed .NET Core backend services at <strong class="text-ink">OZON</strong> and banking CRM software at <strong class="text-ink">Luxoft</strong>, contributing to testing, code review, and releases. At the university, I supported teaching across eight semesters and mentored a master''s student, helping students turn technical ideas into working software.'
 
 stats:
   - value: "PTK"
