@@ -7,6 +7,8 @@ import { load } from '../lib/data';
 const site = load('site.yaml');
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const pdfUrl = `${base}${site.cv.file.replace(/^\/+/, '')}`;
+const industryCV = site.cv.industry;
+const industryPdfUrl = industryCV?.file ? `${base}${industryCV.file.replace(/^\/+/, '')}` : null;
 ---
 <BaseLayout title={`CV — ${site.name}`} description={`View and download ${site.name}'s curriculum vitae: research software engineering, cloud and distributed systems, and backend development.`}>
   <Navbar />
@@ -21,7 +23,7 @@ const pdfUrl = `${base}${site.cv.file.replace(/^\/+/, '')}`;
         <div>
           <p class="text-[13px] font-mono text-accent tracking-[0.12em] uppercase m-0 mb-3">{site.name}</p>
           <h1 class="font-display text-[36px] sm:text-[48px] font-bold text-ink tracking-[-0.02em] m-0 mb-3">Curriculum vitae</h1>
-          <p class="text-[16px] text-ink-secondary m-0">Research software engineering · Cloud &amp; distributed systems · Backend development</p>
+          <p class="text-[16px] text-ink-secondary m-0">Scientific and research engineering CV</p>
           {site.cv.updated && <p class="text-[13px] text-ink-tertiary font-mono m-0 mt-3">PDF updated {site.cv.updated}</p>}
         </div>
 
@@ -36,6 +38,16 @@ const pdfUrl = `${base}${site.cv.file.replace(/^\/+/, '')}`;
           </a>
         </div>
       </div>
+
+      {industryPdfUrl && (
+        <p class="text-[14px] text-ink-secondary mt-0 mb-6">
+          For backend and industry roles:{' '}
+          <a href={industryPdfUrl} target="_blank" rel="noopener noreferrer" class="text-accent underline underline-offset-4">Open industry CV<span class="sr-only"> (opens in a new tab)</span></a>
+          {' · '}
+          <a href={industryPdfUrl} download={industryCV.downloadName} class="text-accent underline underline-offset-4">Download industry CV (PDF)</a>
+          {industryCV.updated && <span class="block mt-1 text-ink-tertiary">Updated {industryCV.updated}</span>}
+        </p>
+      )}
 
       <div class="bg-surface-raised border border-border rounded-[8px] overflow-hidden">
         <object data={`${pdfUrl}#view=FitH`} type="application/pdf" aria-label={`${site.name}'s curriculum vitae`} class="block w-full h-[75vh] min-h-[420px] md:min-h-[640px]">

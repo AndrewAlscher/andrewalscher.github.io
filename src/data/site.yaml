@@ -1,9 +1,9 @@
 # Site-wide metadata
-title: "Andrey Alscher — Researcher & Software Engineer"
-description: "Andrey Alscher researches cloud and distributed systems and develops research software and backend services with Python, Kubernetes, and .NET."
+title: "Andrey Alscher — Research Software Engineer"
+description: "Andrey Alscher develops PTK and research software for scientific workflows with Python, Docker, and Kubernetes, supported by commercial backend engineering experience."
 name: "Andrey Alscher"
 alternateName: "Andrey Nagiyev"
-jobTitle: "Researcher and Software Engineer"
+jobTitle: "Research Software Engineer and Doctoral Researcher"
 email: "andrewalscher@gmail.com"
 lang: "en"
 ogImage: "/og.png"
@@ -14,7 +14,11 @@ cv:
   page: "cv/"
   file: "cv/Andrey-Alscher-CV.pdf"
   downloadName: "Andrey-Alscher-CV.pdf"
-  updated: "14 November 2026"
+  updated: "1 December 2026"
+  industry:
+    file: "cv/Andrey-Alscher-Industry-CV.pdf"
+    downloadName: "Andrey-Alscher-Industry-CV.pdf"
+    updated: "1 December 2026"
 
 # Social links
 social:
