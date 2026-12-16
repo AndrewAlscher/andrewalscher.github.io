@@ -21,7 +21,7 @@ _CHAPTERS = {"first-steps", "latency", "platforms", "troubleshooting"}
 _PATCHES = {12: 1, 14: 1, 15: 1, 17: 1, 19: 1, 21: 1, 22: 1, 23: 1, 24: 1, 27: 7, 28: 1, 29: 1}
 _HISTORY = {(1, minor, patch) for minor in range(30) for patch in range(_PATCHES.get(minor, 0) + 1)}
 _VERSION = re.compile(r"(\d+)\.(\d+)\.(\d+)\.html")
-_TABLES = {"steps": (437, "id"), "tests": (5848, "group")}
+_TABLES = {"steps": (457, "id"), "tests": (5868, "group")}
 
 
 def _files(root):
@@ -141,6 +141,11 @@ def verify(root: Path) -> dict:
     pages = {name: _Page(name, content) for name, content in files.items() if name.endswith(".html")}
     versions = {tuple(map(int, match.groups())): name for name in pages if (match := _VERSION.fullmatch(name))}
     newest = versions[max(versions)]
+    if max(versions) >= (1, 29, 2):
+        missing = {"api-" + name for name in versions.values()} - pages.keys()
+        if missing:
+            raise ValueError(f"Missing API references: {sorted(missing)}")
+
 
     if files["index.html"] != files[newest]:
         raise ValueError(f"index.html must match the newest manual, {newest}")

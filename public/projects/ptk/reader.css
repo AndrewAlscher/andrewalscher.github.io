@@ -96,3 +96,34 @@ article:target,article.selected{padding-left:16px;border-left:3px solid var(--gr
  pre button{right:auto;left:15px;top:6px}
 }
 [hidden]{display:none!important}
+.downloads{display:flex;flex-wrap:wrap;gap:6px 18px;margin:-5px 0 20px;font-weight:600}
+.example{padding-top:15px}
+.example select{display:inline-block;width:92px;margin-bottom:0}
+.example output{margin-left:14px;font-weight:650;color:var(--green)}
+.signature{display:block;padding:12px}
+.imports{list-style:none;padding:0;margin-bottom:8px}
+article summary{display:list-item;padding:10px 0}
+article h3{margin:0 0 12px;font-size:21px}
+dd{margin:4px 0 12px;color:var(--text)}
+@media(max-width:360px){
+ .tabs{font-size:13px}
+}
+@page{size:A4;margin:18mm 16mm 20mm}
+@media print{
+ :root{--ink:#10253c;--text:#14283d;--green:#005648;--muted:#425268;--paper:white;--faint:#f3f7fa}
+ body{font-size:10pt;line-height:1.45}
+ header,aside,.skip,button,.stats,.actions,#releases p{display:none!important}
+ .layout,main{display:block;margin:0;padding:0;max-width:none}
+ .intro{border-bottom-width:1pt}
+ h1,.intro h2{font-size:24pt}
+ section{padding:0 0 6mm}
+ section h2{font-size:16pt}
+ section h4{font-size:12pt}
+ h1,h2,h3,h4{break-after:avoid}
+ p,li{orphans:3;widows:3}
+ pre{overflow:visible;padding:8pt 10pt;color:var(--ink);background:var(--faint);border:1pt solid #dae4e9}
+ pre code{font-size:8.5pt;white-space:pre-wrap;overflow-wrap:anywhere;width:auto;padding:0}
+ table{display:table;width:100%;table-layout:fixed;font-size:8.5pt;overflow:visible}
+ th,td,tr td:first-child,tr th:first-child{min-width:0;padding:4pt}
+ tr,pre,footer{break-inside:avoid}
+}
