@@ -32,10 +32,11 @@ const example = [
           test them locally and compare where to run each task before paying for cloud resources.
         </p>
         <div class="mt-6 flex flex-wrap items-center gap-3">
-          <a class="action primary" id="ptk-manual" href={ptk.package + '#user-manual'} data-reader={ptk.manual}>Read the manual
+          <a class="action primary" id="ptk-manual" href={ptk.manual}>Read the manual
             <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
           </a>
           <a class="action" href={ptk.package}>View on PyPI</a>
+          <a class="action" href={ptk.testPackage}>View on TestPyPI</a>
           <a class="action" href={ptk.documentationRepo}>Docs on GitHub</a>
         </div>
       </header>
@@ -75,19 +76,6 @@ const example = [
 </BaseLayout>
 
 <script>
-  // Keep the published PyPI chapter accessible during a Pages rollout or outage.
-  const manual = document.querySelector<HTMLAnchorElement>('#ptk-manual');
-  const reader = manual?.dataset.reader;
-  if (manual && reader && new URL(reader).origin === location.origin) {
-    fetch(reader, { method: 'HEAD', credentials: 'omit', redirect: 'error' })
-      .then(response => {
-        if (response.ok && response.headers.get('content-type')?.includes('text/html')) {
-          manual.href = reader;
-        }
-      })
-      .catch(() => { /* Keep the fallback link. */ });
-  }
-
   const copy = document.querySelector<HTMLButtonElement>('#copy-example');
   const code = document.querySelector('#commands');
   if (copy && code && navigator.clipboard) {

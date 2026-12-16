@@ -5,7 +5,8 @@ heading: "PTK: Research in Practice"
 # The public repository contains the manual. The research checkout stays private.
 ptk:
   page: "/projects/"
-  manual: "https://andrewalscher.github.io/ptk_docs/"
+  manual: "/projects/ptk/"
+  testPackage: "https://test.pypi.org/project/python-to-kubernetes-framework/"
   package: "https://pypi.org/project/python-to-kubernetes-framework/"
   documentationRepo: "https://github.com/AndrewAlscher/ptk_docs"
 statuses: []
