@@ -46,7 +46,7 @@ function article(row) {
     for (const paragraph of row.guide) card.append(element('p', paragraph));
     const links = element('div', '', 'actions');
     for (const name of row.groups) {
-      const term = row.id.startsWith('I_') ? '&q=' + encodeURIComponent(row.title) : '';
+      const term = row.id.startsWith('I_') ? '&q=' + encodeURIComponent(JSON.stringify(row.title)) : '';
       links.append(link('Tests · ' + name, 'tests.html?group=' + encodeURIComponent(name) + term));
     }
     if (!row.groups.length) links.append(element('span', 'Manual compatibility check'));
@@ -61,10 +61,12 @@ function article(row) {
 function render(jump = false) {
   const text = query.value.trim();
   const terms = text.toLowerCase().split(/\s+/);
+  const exactTitle = !stepsMode && /^"[^"]+"$/.test(text);
   const version = stepsMode && /^(Before )?\d+\.\d+\.\d+$/i.test(text);
   const identifier = stepsMode && /^[123RI]_\d+[A-Z]?$/i.test(text);
   const hits = rows.filter((row, i) => (!group.value || group.value === keyOf(row)) &&
-    (version ? row.versions.includes(text.replace(/^before/i, 'Before')) :
+    (exactTitle ? row.title.toLowerCase() === text.slice(1, -1).toLowerCase() :
+      version ? row.versions.includes(text.replace(/^before/i, 'Before')) :
       identifier ? row.id === text.toUpperCase() : terms.every(term => corpus[i].includes(term))));
   const last = Math.max(1, Math.ceil(hits.length / pageSize));
   const target = stepsMode ? hits.findIndex(row => row.id === location.hash.slice(1)) : -1;

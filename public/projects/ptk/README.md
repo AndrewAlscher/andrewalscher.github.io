@@ -9,7 +9,7 @@ PTK turns a graph of Python tasks into a Kubernetes deployment. You can run the 
 Use a fresh Python 3.12 or newer environment in an empty directory.
 
 ```bash
-python -m pip install python-to-kubernetes-framework==1.29.2
+python -m pip install python-to-kubernetes-framework==1.29.3
 ptk init hello
 ptk check hello/tasks.py
 ptk run hello/tasks.py
@@ -24,12 +24,12 @@ The first task returns 4. The second doubles it, so the local run prints **8**. 
 | --- | --- |
 | Install PTK, check platform support or troubleshoot | [First steps](https://andrewalscher.github.io/projects/ptk/#first-steps) |
 | Look up a command and review examples | [CLI reference](https://andrewalscher.github.io/projects/ptk/#ptk-command-list) |
-| Find a Python signature or try a task and a retry | [Python API](https://andrewalscher.github.io/projects/ptk/api-1.29.2.html) |
-| Follow 457 steps and substeps across three articles, refactoring and infrastructure | [Implementation guides](https://andrewalscher.github.io/projects/ptk/steps.html) |
-| Search 5,833 test descriptions and 35 infrastructure check summaries | [Test catalogue](https://andrewalscher.github.io/projects/ptk/tests.html) |
-| Check what changed from 1.0.0 through 1.29.2 | [Release history](https://andrewalscher.github.io/projects/ptk/#releases) |
+| Find a Python signature or try a task and a retry | [Python API](https://andrewalscher.github.io/projects/ptk/api-1.29.3.html) |
+| Follow 472 steps and substeps across three articles, refactoring and infrastructure | [Implementation guides](https://andrewalscher.github.io/projects/ptk/steps.html) |
+| Search 5,833 test descriptions and 50 infrastructure check summaries | [Test catalogue](https://andrewalscher.github.io/projects/ptk/tests.html) |
+| Check what changed from 1.0.0 through 1.29.3 | [Release history](https://andrewalscher.github.io/projects/ptk/#releases) |
 
-**Versioned manuals** &nbsp; [1.29.2](https://andrewalscher.github.io/projects/ptk/1.29.2.html) · [1.29.1](https://andrewalscher.github.io/projects/ptk/1.29.1.html) · [1.29.0](https://andrewalscher.github.io/projects/ptk/1.29.0.html)
+**Versioned manuals** &nbsp; [1.29.3](https://andrewalscher.github.io/projects/ptk/1.29.3.html) · [1.29.2](https://andrewalscher.github.io/projects/ptk/1.29.2.html) · [1.29.1](https://andrewalscher.github.io/projects/ptk/1.29.1.html) · [1.29.0](https://andrewalscher.github.io/projects/ptk/1.29.0.html)
 
 [Project overview](https://andrewalscher.github.io/projects/) · [PyPI](https://pypi.org/project/python-to-kubernetes-framework/) · [TestPyPI](https://test.pypi.org/project/python-to-kubernetes-framework/)
 
@@ -39,6 +39,7 @@ Choose a printable manual or a searchable offline reader. Extract the whole ZIP,
 
 | PTK | Print | Read offline |
 | --- | --- | --- |
+| 1.29.3 | [PDF](https://andrewalscher.github.io/projects/ptk-downloads/1.29.3/ptk-1.29.3.pdf) | [HTML ZIP](https://andrewalscher.github.io/projects/ptk-downloads/1.29.3/ptk-1.29.3.zip) |
 | 1.29.2 | [PDF](https://andrewalscher.github.io/projects/ptk-downloads/1.29.2/ptk-1.29.2.pdf) | [HTML ZIP](https://andrewalscher.github.io/projects/ptk-downloads/1.29.2/ptk-1.29.2.zip) |
 | 1.29.1 | [PDF](https://andrewalscher.github.io/projects/ptk-downloads/1.29.1/ptk-1.29.1.pdf) | [HTML ZIP](https://andrewalscher.github.io/projects/ptk-downloads/1.29.1/ptk-1.29.1.zip) |
 | 1.29.0 | [PDF](https://andrewalscher.github.io/projects/ptk-downloads/1.29.0/ptk-1.29.0.pdf) | [HTML ZIP](https://andrewalscher.github.io/projects/ptk-downloads/1.29.0/ptk-1.29.0.zip) |
