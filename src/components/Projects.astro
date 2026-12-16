@@ -21,6 +21,12 @@ const defaultColor = '#6B7280';
             {projects.heading}
           </h2>
         )}
+        {projects.ptk?.page && (
+          <a href={projects.ptk.page} class="inline-flex items-center gap-2 text-[16px] font-medium text-accent hover:underline -mt-5 mb-7">
+            Explore PTK and try the example
+            <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
+          </a>
+        )}
       </div>
     )}
 

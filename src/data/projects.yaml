@@ -2,7 +2,12 @@ label: "03 // PROJECTS"
 heading: "PTK: Research in Practice"
 
 # These cards describe contributions to one research framework.
-# Public code is not linked until a public PTK repository is confirmed.
+# The public repository contains the manual. The research checkout stays private.
+ptk:
+  page: "/projects/"
+  manual: "https://andrewalscher.github.io/ptk_docs/"
+  package: "https://pypi.org/project/python-to-kubernetes-framework/"
+  documentationRepo: "https://github.com/AndrewAlscher/ptk_docs"
 statuses: []
 
 items:

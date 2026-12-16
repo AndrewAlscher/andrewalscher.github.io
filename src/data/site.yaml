@@ -41,7 +41,7 @@ nav:
     href: "#experience"
     icon: "zhiiqoue"
   - label: "Projects"
-    href: "#projects"
+    href: "/projects/"
     icon: "tsrgicte"
   - label: "Publications"
     href: "#publications"

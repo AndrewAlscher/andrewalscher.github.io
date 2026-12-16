@@ -18,6 +18,7 @@ The site presents doctoral research in cloud and distributed systems, PTK, earli
 | `src/data/skills.yaml` | Technical skills, research and teaching skills, and spoken languages |
 | `src/data/education.yaml` | Education entries, grades, scholarships and study-related technologies; `completed: false` marks ongoing study |
 | `src/data/contact.yaml` | Contact invitation and footer |
+| `src/pages/projects.astro` | Standalone PTK page with a local example, public manual, installation and publication links |
 | `src/pages/cv.astro` | Equal scientific and industry CV cards, with preview, open and download actions |
 | `public/cv/Andrey-Alscher-CV.pdf` | Main scientific and research engineering CV |
 | `public/cv/Andrey-Alscher-Industry-CV.pdf` | Alternative industry and backend engineering CV |
@@ -27,6 +28,8 @@ The site presents doctoral research in cloud and distributed systems, PTK, earli
 Keep YAML indentation intact. The existing theme, animations and colour palettes are retained. The [upstream guide](docs/astro-monograph.md) describes the original theme.
 
 Publication statuses were reviewed on 28 November 2026. The ICPADS 2026 full paper is accepted and was presented in Tokyo on 24 November 2026; add its proceedings record only when the publication details are verified. Doctoral study is ongoing. University Assistant employment ran from January 2022 to February 2026 and is listed separately from ongoing doctoral research.
+
+The Projects menu opens `/projects/`. The original `/#projects` section remains available for existing links. The standalone page uses the same contribution and paper records as the homepage. The manual button uses the published PyPI chapter until the documentation site responds on the same origin. Update public destinations under `ptk` in `src/data/projects.yaml`.
 
 The View CV buttons open `/cv/` in a new tab. That page gives the scientific and industry CVs equal cards with matching Preview, Open PDF and Download PDF controls. Preview switches the labelled PDF viewer below the cards; the scientific version is selected initially. Both open and download links work independently of the preview and remain available without JavaScript. Their LaTeX sources are maintained in the separate `my_cv` repository: build `resume-scientific.tex` for the main PDF and `resume.tex` for the industry PDF. Replace the corresponding files in `public/cv/`, then update `cv.updated` or `cv.industry.updated` in `src/data/site.yaml`. Keep the factual dates, language levels, and publication status consistent across both CVs and the website.
 

@@ -1,0 +1,122 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import { load } from '../lib/data';
+
+const site = load('site.yaml');
+const { ptk, items } = load('projects.yaml');
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const example = [
+  'python -m pip install python-to-kubernetes-framework',
+  'ptk init hello',
+  'ptk check hello/tasks.py',
+  'ptk run hello/tasks.py',
+  'ptk plan hello/tasks.py --fixture',
+].join('\n');
+---
+<BaseLayout title={`Projects — Python to Kubernetes (PTK) — ${site.name}`} description="Try Andrey Alscher’s Python to Kubernetes framework locally and explore the research on workflow deployment, task placement and autoscaling.">
+  <Navbar />
+  <main id="main-content" class="px-5 md:px-6 pt-28 pb-12 md:pt-32 md:pb-16">
+    <div class="max-w-[1100px] mx-auto">
+      <a href={base} class="inline-flex items-center gap-2 text-[14px] font-mono text-ink-secondary hover:text-accent mb-6">
+        <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7M5 12h14"/></svg>
+        Back to portfolio
+      </a>
+
+      <header id="ptk" class="mb-9 scroll-mt-24">
+        <p class="text-[13px] font-mono text-accent tracking-[0.12em] uppercase mb-3">Projects</p>
+        <h1 class="font-display text-[36px] sm:text-[48px] font-bold text-ink tracking-[-0.02em] mb-4">{items[0].title}</h1>
+        <p class="text-[18px] text-ink-secondary max-w-[760px] leading-[1.65]">
+          I develop PTK to study how Python workflows run on Kubernetes. You can connect Python functions,
+          test them locally and compare where to run each task before paying for cloud resources.
+        </p>
+        <div class="mt-6 flex flex-wrap items-center gap-3">
+          <a class="action primary" id="ptk-manual" href={ptk.package + '#user-manual'} data-reader={ptk.manual}>Read the manual
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
+          </a>
+          <a class="action" href={ptk.package}>View on PyPI</a>
+          <a class="action" href={ptk.documentationRepo}>Docs on GitHub</a>
+        </div>
+      </header>
+
+      <section aria-labelledby="example" class="grid lg:grid-cols-[2fr_3fr] gap-5 md:gap-8 items-center p-5 sm:p-7 rounded-[8px] border border-border bg-surface-raised">
+        <div>
+          <h2 id="example" class="text-[26px] font-bold mb-3">Try PTK locally</h2>
+          <p class="text-[16px] text-ink-secondary">Start in a fresh Python 3.12+ environment. The example reads 4 and doubles it to produce <strong>8</strong>. The last command uses sample machines and prices. It creates no cloud resources.</p>
+        </div>
+        <div class="min-w-0 bg-surface-sunken border border-border rounded-[6px]">
+          <div class="flex items-center justify-between border-b border-border px-4 py-2 font-mono text-[13px]">
+            <span class="text-ink-secondary">Terminal</span>
+            <button type="button" id="copy-example" hidden class="text-accent font-semibold cursor-pointer hover:underline" aria-live="polite">Copy commands</button>
+          </div>
+          <pre tabindex="0" aria-label="Local PTK commands" class="font-mono text-[13px] sm:text-[14px] leading-[1.9] p-4 overflow-x-auto"><code id="commands">{example}</code></pre>
+        </div>
+      </section>
+
+      <section class="mt-10" aria-labelledby="research">
+        <h2 id="research" class="text-[28px] font-bold mb-5">Research behind PTK</h2>
+        <div class="grid gap-5 lg:grid-cols-3">
+          {items.map((item: any, i: number) => (
+            <article class="bg-surface-raised border border-border rounded-[8px] p-5 sm:p-6 flex flex-col">
+              <p class="text-[13px] font-mono text-accent tracking-[0.10em] mb-3">0{i + 1}</p>
+              <h3 class="font-display text-[21px] font-bold mb-3">{i === 0 ? 'Workflow deployment' : item.title}</h3>
+              <p class="text-[16px] text-ink-secondary mb-5 flex-1">{item.description}</p>
+              <div class="flex gap-x-4 gap-y-2 flex-wrap border-t border-border pt-4">
+                {item.links.map((link: any) => <a class="text-[15px] font-medium hover:underline" href={link.url}>{link.label}</a>)}
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+    </div>
+  </main>
+  <Footer />
+</BaseLayout>
+
+<script>
+  // Keep the published PyPI chapter accessible during a Pages rollout or outage.
+  const manual = document.querySelector<HTMLAnchorElement>('#ptk-manual');
+  const reader = manual?.dataset.reader;
+  if (manual && reader && new URL(reader).origin === location.origin) {
+    fetch(reader, { method: 'HEAD', credentials: 'omit', redirect: 'error' })
+      .then(response => {
+        if (response.ok && response.headers.get('content-type')?.includes('text/html')) {
+          manual.href = reader;
+        }
+      })
+      .catch(() => { /* Keep the fallback link. */ });
+  }
+
+  const copy = document.querySelector<HTMLButtonElement>('#copy-example');
+  const code = document.querySelector('#commands');
+  if (copy && code && navigator.clipboard) {
+    copy.hidden = false;
+    copy.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(code.textContent || '');
+        copy.textContent = 'Copied';
+      } catch {
+        window.getSelection()?.selectAllChildren(code);
+        copy.textContent = 'Commands selected';
+      }
+      window.setTimeout(() => { copy.textContent = 'Copy commands'; }, 2000);
+    });
+  }
+</script>
+
+<style>
+  .action {
+    border: 1px solid var(--color-border-strong);
+    border-radius: 6px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 16px;
+    font-size: 15px;
+    font-weight: 600;
+  }
+  .action:hover { border-color: var(--color-accent); }
+  .primary { background: var(--color-accent); color: var(--color-surface-raised); border-color: transparent; }
+  .primary:hover { background: var(--color-accent-light); color: var(--color-surface-raised); }
+</style>
