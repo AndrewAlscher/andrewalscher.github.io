@@ -4,16 +4,23 @@
 
 PTK turns a graph of Python tasks into a Kubernetes deployment. You can run the same tasks locally, check their dependencies and compare placement plans before allocating a cluster.
 
+## Research checks in PTK 1.47.0
+
+Use `python -m ptk.research --list` to see the 765 installed checks. The demo builds ten blocks of five policies and counts the pairs that appear consecutively. Its twenty distinct pairs cover all possible transitions within a block. This is a proposed study design. Use `--describe` to examine a check and `--example` to prepare a local input. A finding calls for review, and a synthetic example cannot replace observed data.
+
+The latest release covers recovery, checkpoints and billing. Finish Article 1 with a repeatable comparison of recovery, correctness and cost.
+
 ## Run your first example
 
 Use a fresh Python 3.12 or newer environment in an empty directory.
 
 ```bash
-python -m pip install python-to-kubernetes-framework==1.29.9
+python -m pip install python-to-kubernetes-framework==1.47.0
 ptk init hello
 ptk check hello/tasks.py
 ptk run hello/tasks.py
 ptk plan hello/tasks.py --fixture
+python -m ptk.research I_438 --demo
 ```
 
 The first task returns 4. The second doubles it, so the local run prints **8**. The fixture uses sample machines and prices. It creates no cloud resources.
@@ -23,8 +30,8 @@ The first task returns 4. The second doubles it, so the local run prints **8**. 
 From a downloaded copy of this site, use [the installation tool](install_ptk.py) with Python 3.12. The first command checks the published package and the example above in a fresh environment. The second collects wheels for the current platform. Keep the printed manifest digest separately from the bundle.
 
 ```bash
-python -I install_ptk.py check 1.29.9
-python -I install_ptk.py bundle 1.29.9 wheelhouse --profile core
+python -I install_ptk.py check 1.47.0
+python -I install_ptk.py bundle 1.47.0 wheelhouse --profile core
 ```
 
 On a matching offline machine, copy the tool and the wheelhouse. Substitute the saved digest for `MANIFEST_SHA256` and choose a new environment directory.
@@ -33,7 +40,7 @@ On a matching offline machine, copy the tool and the wheelhouse. Substitute the 
 python -I install_ptk.py install wheelhouse .venv --sha256 MANIFEST_SHA256
 ```
 
-For a citation, use the [fixed manual edition and signed receipt](https://andrewalscher.github.io/projects/ptk-editions/1.29.9/). Verify the release key through a separate trusted channel. The downloads below are refreshed as the searchable reader evolves.
+For a citation, use the [fixed manual edition and signed receipt](https://andrewalscher.github.io/projects/ptk-editions/1.47.0/). Verify the release key through a separate trusted channel. The downloads below are refreshed as the searchable reader evolves.
 
 ## Find a guide
 
@@ -41,16 +48,17 @@ For a citation, use the [fixed manual edition and signed receipt](https://andrew
 | --- | --- |
 | Install PTK, check platform support or troubleshoot | [First steps](https://andrewalscher.github.io/projects/ptk/#first-steps) |
 | Look up a command and review examples | [CLI reference](https://andrewalscher.github.io/projects/ptk/#ptk-command-list) |
-| Find a Python signature or try a task and a retry | [Python API](https://andrewalscher.github.io/projects/ptk/api-1.29.9.html) |
-| Review Article 2 pilot readiness, trial conditions and reproducibility | [Infrastructure guides I_111–I_155](https://andrewalscher.github.io/projects/ptk/steps.html?v=1.29.9&group=I&page=10) |
-| Check whether placement policies processed equivalent work and review sources of bias | [Comparison guides I_156–I_170](https://andrewalscher.github.io/projects/ptk/steps.html?v=1.29.9&group=I#I_156) |
-| Follow 592 steps and substeps across three articles, refactoring and infrastructure | [Implementation guides](https://andrewalscher.github.io/projects/ptk/steps.html) |
-| Search 5,833 test descriptions and 170 infrastructure check summaries | [Test catalogue](https://andrewalscher.github.io/projects/ptk/tests.html) |
-| Check what changed from 1.0.0 through 1.29.9 | [Release history](https://andrewalscher.github.io/projects/ptk/#releases) |
+| Find a Python signature or try a task and a retry | [Python API](https://andrewalscher.github.io/projects/ptk/api-1.47.0.html) |
+| Review Article 2 pilot readiness, trial conditions and reproducibility | [Infrastructure guides I_111–I_155](https://andrewalscher.github.io/projects/ptk/steps.html?v=1.47.0&group=I&page=10) |
+| Check whether placement policies processed equivalent work and review sources of bias | [Comparison guides I_156–I_170](https://andrewalscher.github.io/projects/ptk/steps.html?v=1.47.0&group=I#I_156) |
+| Try the installed research checks and inspect the planned policy order | [Trial order I_438](https://andrewalscher.github.io/projects/ptk/steps.html?v=1.47.0&group=I#I_438) |
+| Follow 1357 steps and substeps across three articles, refactoring and infrastructure | [Implementation guides](https://andrewalscher.github.io/projects/ptk/steps.html) |
+| Search 5,833 test descriptions and 935 infrastructure check summaries | [Test catalogue](https://andrewalscher.github.io/projects/ptk/tests.html) |
+| Check what changed from 1.0.0 through 1.47.0 | [Release history](https://andrewalscher.github.io/projects/ptk/#releases) |
 
 Use the release selector on any page to explore PTK from [1.0.0](https://andrewalscher.github.io/projects/ptk/release-1.0.0.html) onwards. Earlier editions combine the published release notes with the guides available by that release. The test catalogue follows the documented tests for each version, including checks that were later removed. Infrastructure summaries are counted separately.
 
-**Full manuals and API references** &nbsp; [1.29.9](https://andrewalscher.github.io/projects/ptk/1.29.9.html) · [1.29.8](https://andrewalscher.github.io/projects/ptk/1.29.8.html) · [1.29.7](https://andrewalscher.github.io/projects/ptk/1.29.7.html) · [1.29.6](https://andrewalscher.github.io/projects/ptk/1.29.6.html) · [1.29.5](https://andrewalscher.github.io/projects/ptk/1.29.5.html) · [1.29.4](https://andrewalscher.github.io/projects/ptk/1.29.4.html) · [1.29.3](https://andrewalscher.github.io/projects/ptk/1.29.3.html) · [1.29.2](https://andrewalscher.github.io/projects/ptk/1.29.2.html) · [1.29.1](https://andrewalscher.github.io/projects/ptk/1.29.1.html) · [1.29.0](https://andrewalscher.github.io/projects/ptk/1.29.0.html)
+**Full manuals and API references** &nbsp; [1.47.0](https://andrewalscher.github.io/projects/ptk/1.47.0.html) · [1.46.0](https://andrewalscher.github.io/projects/ptk/1.46.0.html) · [1.45.0](https://andrewalscher.github.io/projects/ptk/1.45.0.html) · [1.44.0](https://andrewalscher.github.io/projects/ptk/1.44.0.html) · [1.43.0](https://andrewalscher.github.io/projects/ptk/1.43.0.html) · [1.42.0](https://andrewalscher.github.io/projects/ptk/1.42.0.html) · [1.41.0](https://andrewalscher.github.io/projects/ptk/1.41.0.html) · [1.40.0](https://andrewalscher.github.io/projects/ptk/1.40.0.html) · [1.39.0](https://andrewalscher.github.io/projects/ptk/1.39.0.html) · [1.38.0](https://andrewalscher.github.io/projects/ptk/1.38.0.html) · [1.37.0](https://andrewalscher.github.io/projects/ptk/1.37.0.html) · [1.36.0](https://andrewalscher.github.io/projects/ptk/1.36.0.html) · [1.35.0](https://andrewalscher.github.io/projects/ptk/1.35.0.html) · [1.34.0](https://andrewalscher.github.io/projects/ptk/1.34.0.html) · [1.33.0](https://andrewalscher.github.io/projects/ptk/1.33.0.html) · [1.32.0](https://andrewalscher.github.io/projects/ptk/1.32.0.html) · [1.31.0](https://andrewalscher.github.io/projects/ptk/1.31.0.html) · [1.30.0](https://andrewalscher.github.io/projects/ptk/1.30.0.html) · [1.29.9](https://andrewalscher.github.io/projects/ptk/1.29.9.html) · [1.29.8](https://andrewalscher.github.io/projects/ptk/1.29.8.html) · [1.29.7](https://andrewalscher.github.io/projects/ptk/1.29.7.html) · [1.29.6](https://andrewalscher.github.io/projects/ptk/1.29.6.html) · [1.29.5](https://andrewalscher.github.io/projects/ptk/1.29.5.html) · [1.29.4](https://andrewalscher.github.io/projects/ptk/1.29.4.html) · [1.29.3](https://andrewalscher.github.io/projects/ptk/1.29.3.html) · [1.29.2](https://andrewalscher.github.io/projects/ptk/1.29.2.html) · [1.29.1](https://andrewalscher.github.io/projects/ptk/1.29.1.html) · [1.29.0](https://andrewalscher.github.io/projects/ptk/1.29.0.html)
 
 [Project overview](https://andrewalscher.github.io/projects/) · [PyPI](https://pypi.org/project/python-to-kubernetes-framework/) · [TestPyPI](https://test.pypi.org/project/python-to-kubernetes-framework/)
 
@@ -60,6 +68,24 @@ Choose a printable manual or a searchable offline reader. Extract the whole ZIP,
 
 | PTK | Print | Read offline |
 | --- | --- | --- |
+| 1.47.0 | [PDF](https://andrewalscher.github.io/projects/ptk-downloads/1.47.0/ptk-1.47.0.pdf) | [HTML ZIP](https://andrewalscher.github.io/projects/ptk-downloads/1.47.0/ptk-1.47.0.zip) |
+| 1.46.0 | [PDF](https://andrewalscher.github.io/projects/ptk-downloads/1.46.0/ptk-1.46.0.pdf) | [HTML ZIP](https://andrewalscher.github.io/projects/ptk-downloads/1.46.0/ptk-1.46.0.zip) |
+| 1.45.0 | [PDF](https://andrewalscher.github.io/projects/ptk-downloads/1.45.0/ptk-1.45.0.pdf) | [HTML ZIP](https://andrewalscher.github.io/projects/ptk-downloads/1.45.0/ptk-1.45.0.zip) |
+| 1.44.0 | [PDF](https://andrewalscher.github.io/projects/ptk-downloads/1.44.0/ptk-1.44.0.pdf) | [HTML ZIP](https://andrewalscher.github.io/projects/ptk-downloads/1.44.0/ptk-1.44.0.zip) |
+| 1.43.0 | [PDF](https://andrewalscher.github.io/projects/ptk-downloads/1.43.0/ptk-1.43.0.pdf) | [HTML ZIP](https://andrewalscher.github.io/projects/ptk-downloads/1.43.0/ptk-1.43.0.zip) |
+| 1.42.0 | [PDF](https://andrewalscher.github.io/projects/ptk-downloads/1.42.0/ptk-1.42.0.pdf) | [HTML ZIP](https://andrewalscher.github.io/projects/ptk-downloads/1.42.0/ptk-1.42.0.zip) |
+| 1.41.0 | [PDF](https://andrewalscher.github.io/projects/ptk-downloads/1.41.0/ptk-1.41.0.pdf) | [HTML ZIP](https://andrewalscher.github.io/projects/ptk-downloads/1.41.0/ptk-1.41.0.zip) |
+| 1.40.0 | [PDF](https://andrewalscher.github.io/projects/ptk-downloads/1.40.0/ptk-1.40.0.pdf) | [HTML ZIP](https://andrewalscher.github.io/projects/ptk-downloads/1.40.0/ptk-1.40.0.zip) |
+| 1.39.0 | [PDF](https://andrewalscher.github.io/projects/ptk-downloads/1.39.0/ptk-1.39.0.pdf) | [HTML ZIP](https://andrewalscher.github.io/projects/ptk-downloads/1.39.0/ptk-1.39.0.zip) |
+| 1.38.0 | [PDF](https://andrewalscher.github.io/projects/ptk-downloads/1.38.0/ptk-1.38.0.pdf) | [HTML ZIP](https://andrewalscher.github.io/projects/ptk-downloads/1.38.0/ptk-1.38.0.zip) |
+| 1.37.0 | [PDF](https://andrewalscher.github.io/projects/ptk-downloads/1.37.0/ptk-1.37.0.pdf) | [HTML ZIP](https://andrewalscher.github.io/projects/ptk-downloads/1.37.0/ptk-1.37.0.zip) |
+| 1.36.0 | [PDF](https://andrewalscher.github.io/projects/ptk-downloads/1.36.0/ptk-1.36.0.pdf) | [HTML ZIP](https://andrewalscher.github.io/projects/ptk-downloads/1.36.0/ptk-1.36.0.zip) |
+| 1.35.0 | [PDF](https://andrewalscher.github.io/projects/ptk-downloads/1.35.0/ptk-1.35.0.pdf) | [HTML ZIP](https://andrewalscher.github.io/projects/ptk-downloads/1.35.0/ptk-1.35.0.zip) |
+| 1.34.0 | [PDF](https://andrewalscher.github.io/projects/ptk-downloads/1.34.0/ptk-1.34.0.pdf) | [HTML ZIP](https://andrewalscher.github.io/projects/ptk-downloads/1.34.0/ptk-1.34.0.zip) |
+| 1.33.0 | [PDF](https://andrewalscher.github.io/projects/ptk-downloads/1.33.0/ptk-1.33.0.pdf) | [HTML ZIP](https://andrewalscher.github.io/projects/ptk-downloads/1.33.0/ptk-1.33.0.zip) |
+| 1.32.0 | [PDF](https://andrewalscher.github.io/projects/ptk-downloads/1.32.0/ptk-1.32.0.pdf) | [HTML ZIP](https://andrewalscher.github.io/projects/ptk-downloads/1.32.0/ptk-1.32.0.zip) |
+| 1.31.0 | [PDF](https://andrewalscher.github.io/projects/ptk-downloads/1.31.0/ptk-1.31.0.pdf) | [HTML ZIP](https://andrewalscher.github.io/projects/ptk-downloads/1.31.0/ptk-1.31.0.zip) |
+| 1.30.0 | [PDF](https://andrewalscher.github.io/projects/ptk-downloads/1.30.0/ptk-1.30.0.pdf) | [HTML ZIP](https://andrewalscher.github.io/projects/ptk-downloads/1.30.0/ptk-1.30.0.zip) |
 | 1.29.9 | [PDF](https://andrewalscher.github.io/projects/ptk-downloads/1.29.9/ptk-1.29.9.pdf) | [HTML ZIP](https://andrewalscher.github.io/projects/ptk-downloads/1.29.9/ptk-1.29.9.zip) |
 | 1.29.8 | [PDF](https://andrewalscher.github.io/projects/ptk-downloads/1.29.8/ptk-1.29.8.pdf) | [HTML ZIP](https://andrewalscher.github.io/projects/ptk-downloads/1.29.8/ptk-1.29.8.zip) |
 | 1.29.7 | [PDF](https://andrewalscher.github.io/projects/ptk-downloads/1.29.7/ptk-1.29.7.pdf) | [HTML ZIP](https://andrewalscher.github.io/projects/ptk-downloads/1.29.7/ptk-1.29.7.zip) |

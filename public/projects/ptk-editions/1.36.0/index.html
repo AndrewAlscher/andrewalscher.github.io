@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PTK 1.36.0 · Archived manual and release receipt</title>
+<style>
+*{box-sizing:border-box} body{margin:0 auto;padding:clamp(20px,5vw,56px);max-width:57rem;
+background:#0b1521;color:#eaf1fa;font:1rem/1.6 system-ui, sans-serif}
+a,small{color:#81ecd4} small{letter-spacing:.1em} h1{font-size:clamp(2rem,7vw,3rem);line-height:1.15}
+h2{margin:2rem 0 .4rem} nav{display:flex;flex-wrap:wrap;gap:1rem} nav a{display:inline-block;
+background:#133d3e;padding:.6rem 1rem;border-radius:.45rem} code,dt,dd{overflow-wrap:anywhere}
+code{color:#c6dbf4} dd{margin:0 0 1rem} pre{padding:1rem;background:#142639;overflow:auto}
+</style></head>
+<body><main><small>PTK &nbsp; / &nbsp; ARCHIVE &nbsp; / &nbsp; 2026-12-17&nbsp;UTC</small>
+<h1>Python to Kubernetes 1.36.0</h1>
+<p>These are the original files for this edition. The <a href="../../ptk/1.36.0.html">online manual</a>
+may include later corrections. Open START.html in the extracted ZIP to search the archived documentation.</p>
+<nav><a href="8ca35163930a5dcffe3d49ada96ef52d7e7f76013f7a26fee11c117b4db455c4/ptk-1.36.0.pdf">Manual PDF</a>
+<a href="8ca35163930a5dcffe3d49ada96ef52d7e7f76013f7a26fee11c117b4db455c4/ptk-1.36.0.zip">Searchable ZIP</a>
+<a href="https://pypi.org/project/python-to-kubernetes-framework/1.36.0/#files">PyPI files</a></nav>
+<h2>Cite this edition</h2>
+<p>Python to Kubernetes (PTK), version 1.36.0. Archived manual, 2026-12-17.
+<a href="https://andrewalscher.github.io/projects/ptk-editions/1.36.0/">Permanent edition</a>.
+SHA-256 of the manual checksum list</p><code>8ca35163930a5dcffe3d49ada96ef52d7e7f76013f7a26fee11c117b4db455c4</code>
+<h2>Verify the signed files</h2>
+<p><a href="receipt.json">Receipt</a> · <a href="receipt.sig">Ed25519 signature</a> ·
+<a href="release.der">Public key</a> · <a href="SHA256SUMS">Checksums</a> ·
+<a href="verify_edition.py">Offline verifier</a></p>
+<p>Obtain the expected key fingerprint from an independent trusted copy of the release key.
+The fingerprint displayed here identifies the key shipped with this page.</p>
+<code>2b92b1960f047cfecc262b0d20bbfc9f2310f2335565053517cc46aaf15ee02c</code>
+<details><summary>Find the key in an independently trusted installation</summary>
+<p>Use a copy of PTK 1.36.0 that you have previously authenticated. Confirm the key is still trusted.
+Run this command in the installed environment, before downloading the edition.</p>
+<pre><code>python -I -c 'import base64, hashlib
+from ptk.image_signature import _PUBLIC_KEYS
+print(hashlib.sha256(base64.b64decode(_PUBLIC_KEYS["1.36.0"])).hexdigest())'</code></pre></details>
+<p>Download the <a href="https://github.com/AndrewAlscher/andrewalscher.github.io/tree/main/public/projects/ptk-editions/1.36.0">
+edition directory</a> with its subdirectory intact. Use the original line endings and run these checks in that directory with Bash, Python 3.12 or newer,
+GNU coreutils and OpenSSL 3.
+Set KEY_SHA256 to the independently trusted fingerprint. Stop on any failure.</p>
+<pre><code>set -euo pipefail
+printf '%s  release.der\n' "$KEY_SHA256" | sha256sum --check
+openssl pkeyutl -verify -pubin -keyform DER -inkey release.der -rawin -in receipt.json -sigfile receipt.sig
+python -I -c 'import json; print(json.load(open("receipt.json"))["verifier_sha256"], " verify_edition.py")' | sha256sum --check
+python -I verify_edition.py 1.36.0 --key-sha256 "$KEY_SHA256"</code></pre>
+<p>With Python 3.12 or newer, add <code>--distributions DIR</code> to check both PyPI files from DIR.
+Without it, verification checks the signed receipt, page, verifier and manuals. To compare a citation,
+also pass <code>--snapshot SHA256</code> with the cited manual identity.</p>
+<h2>File checksums</h2><dl><dt>ptk-1.36.0.pdf</dt><dd><code>b90c55932176c1f61e96257f2e67034ebb5bc239a9a396a4d26798fa597cafbb</code></dd><dt>ptk-1.36.0.zip</dt><dd><code>292a1ea3ac94c44126a2125d45cde02ac3d10535053a3c85a2e8c2670115dfa3</code></dd><dt>python_to_kubernetes_framework-1.36.0-py3-none-any.whl</dt><dd><code>65522be946af79e0a00e2f9f3ba8c5c13b29586998bb5a933cf4b877d015937e</code></dd><dt>python_to_kubernetes_framework-1.36.0.tar.gz</dt><dd><code>8eee5c0e67b5dae34d4d9d75180484eb4439255361d4083d49d7f4690e1c9eab</code></dd></dl></main></body></html>

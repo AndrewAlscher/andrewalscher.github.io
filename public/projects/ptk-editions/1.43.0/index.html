@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PTK 1.43.0 · Archived manual and release receipt</title>
+<style>
+*{box-sizing:border-box} body{margin:0 auto;padding:clamp(20px,5vw,56px);max-width:57rem;
+background:#0b1521;color:#eaf1fa;font:1rem/1.6 system-ui, sans-serif}
+a,small{color:#81ecd4} small{letter-spacing:.1em} h1{font-size:clamp(2rem,7vw,3rem);line-height:1.15}
+h2{margin:2rem 0 .4rem} nav{display:flex;flex-wrap:wrap;gap:1rem} nav a{display:inline-block;
+background:#133d3e;padding:.6rem 1rem;border-radius:.45rem} code,dt,dd{overflow-wrap:anywhere}
+code{color:#c6dbf4} dd{margin:0 0 1rem} pre{padding:1rem;background:#142639;overflow:auto}
+</style></head>
+<body><main><small>PTK &nbsp; / &nbsp; ARCHIVE &nbsp; / &nbsp; 2026-12-17&nbsp;UTC</small>
+<h1>Python to Kubernetes 1.43.0</h1>
+<p>These are the original files for this edition. The <a href="../../ptk/1.43.0.html">online manual</a>
+may include later corrections. Open START.html in the extracted ZIP to search the archived documentation.</p>
+<nav><a href="9feeb869a3a7b8a8ea9c23c8ce2cf770bf4696e2a307b756d207801c301a7177/ptk-1.43.0.pdf">Manual PDF</a>
+<a href="9feeb869a3a7b8a8ea9c23c8ce2cf770bf4696e2a307b756d207801c301a7177/ptk-1.43.0.zip">Searchable ZIP</a>
+<a href="https://pypi.org/project/python-to-kubernetes-framework/1.43.0/#files">PyPI files</a></nav>
+<h2>Cite this edition</h2>
+<p>Python to Kubernetes (PTK), version 1.43.0. Archived manual, 2026-12-17.
+<a href="https://andrewalscher.github.io/projects/ptk-editions/1.43.0/">Permanent edition</a>.
+SHA-256 of the manual checksum list</p><code>9feeb869a3a7b8a8ea9c23c8ce2cf770bf4696e2a307b756d207801c301a7177</code>
+<h2>Verify the signed files</h2>
+<p><a href="receipt.json">Receipt</a> · <a href="receipt.sig">Ed25519 signature</a> ·
+<a href="release.der">Public key</a> · <a href="SHA256SUMS">Checksums</a> ·
+<a href="verify_edition.py">Offline verifier</a></p>
+<p>Obtain the expected key fingerprint from an independent trusted copy of the release key.
+The fingerprint displayed here identifies the key shipped with this page.</p>
+<code>830496a9680d08a7439fa30333c133f72a9b24a3aaa5ddb69e13521d6820fcd6</code>
+<details><summary>Find the key in an independently trusted installation</summary>
+<p>Use a copy of PTK 1.43.0 that you have previously authenticated. Confirm the key is still trusted.
+Run this command in the installed environment, before downloading the edition.</p>
+<pre><code>python -I -c 'import base64, hashlib
+from ptk.image_signature import _PUBLIC_KEYS
+print(hashlib.sha256(base64.b64decode(_PUBLIC_KEYS["1.43.0"])).hexdigest())'</code></pre></details>
+<p>Download the <a href="https://github.com/AndrewAlscher/andrewalscher.github.io/tree/main/public/projects/ptk-editions/1.43.0">
+edition directory</a> with its subdirectory intact. Use the original line endings and run these checks in that directory with Bash, Python 3.12 or newer,
+GNU coreutils and OpenSSL 3.
+Set KEY_SHA256 to the independently trusted fingerprint. Stop on any failure.</p>
+<pre><code>set -euo pipefail
+printf '%s  release.der\n' "$KEY_SHA256" | sha256sum --check
+openssl pkeyutl -verify -pubin -keyform DER -inkey release.der -rawin -in receipt.json -sigfile receipt.sig
+python -I -c 'import json; print(json.load(open("receipt.json"))["verifier_sha256"], " verify_edition.py")' | sha256sum --check
+python -I verify_edition.py 1.43.0 --key-sha256 "$KEY_SHA256"</code></pre>
+<p>With Python 3.12 or newer, add <code>--distributions DIR</code> to check both PyPI files from DIR.
+Without it, verification checks the signed receipt, page, verifier and manuals. To compare a citation,
+also pass <code>--snapshot SHA256</code> with the cited manual identity.</p>
+<h2>File checksums</h2><dl><dt>ptk-1.43.0.pdf</dt><dd><code>f86874219eb6111a97b7ca82e2a11e464a4128341ed9813f3d1dbd2ca17577a9</code></dd><dt>ptk-1.43.0.zip</dt><dd><code>044d9f92efd6a583b3416a1e07369d7a274688e9e1f86f3bb7f58b74e096b87f</code></dd><dt>python_to_kubernetes_framework-1.43.0-py3-none-any.whl</dt><dd><code>35f11e576a976e08a06d787f6e92ac7084a3edc8b30ddc1563ec09dd2b6c1cc4</code></dd><dt>python_to_kubernetes_framework-1.43.0.tar.gz</dt><dd><code>4b2d7edbcd9bf7022a690df63eb3019e0e16766a00d44a832a0cf654b60adaa6</code></dd></dl></main></body></html>
