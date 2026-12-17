@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
-  <title>Python to Kubernetes · PTK 1.29.3</title>
+  <title>Python to Kubernetes · PTK 1.29.4</title>
   <link rel="stylesheet" href="reader.css">
   <script defer src="reader.js"></script>
   
@@ -14,15 +14,15 @@
 <a class="skip" href="#content">Skip to content</a>
 <header><div class="bar">
   <a class="brand" href="index.html"><svg width="30" height="30" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path stroke="#64e3c3" stroke-width="2.5" d="M7 16L16 6H26M7 16L16 26H26"/><g fill="#64e3c3"><rect x="1" y="11" width="10" height="10" rx="3"/><rect x="21" y="1" width="10" height="10" rx="3"/><rect x="21" y="21" width="10" height="10" rx="3"/></g></svg>PTK <span>Documentation</span></a>
-  <nav class="tabs" aria-label="Main"><a href="index.html" aria-current="page">Manual</a><a href="api-1.29.3.html">API</a><a href="steps.html">Steps</a><a href="tests.html">Tests</a><a href="1.29.3.html#releases">Releases</a></nav>
+  <nav class="tabs" aria-label="Main"><a href="index.html" aria-current="page">Manual</a><a href="api-1.29.4.html">API</a><a href="steps.html">Steps</a><a href="tests.html">Tests</a><a href="1.29.4.html#releases">Releases</a></nav>
   <div class="indices">
-    <a href="https://pypi.org/project/python-to-kubernetes-framework/1.29.3/">PyPI</a>
-    <a href="https://test.pypi.org/project/python-to-kubernetes-framework/1.29.3/">TestPyPI</a>
+    <a href="https://pypi.org/project/python-to-kubernetes-framework/1.29.4/">PyPI</a>
+    <a href="https://test.pypi.org/project/python-to-kubernetes-framework/1.29.4/">TestPyPI</a>
   </div>
 </div></header>
 <div class="layout" id="top">
 <aside>
-  <label for="versions">Manual version</label><select id="versions"><option selected>1.29.3</option><option>1.29.2</option><option>1.29.1</option><option>1.29.0</option></select><div class="downloads"><a href="https://andrewalscher.github.io/projects/ptk-downloads/1.29.3/ptk-1.29.3.pdf">Manual PDF</a><a href="https://andrewalscher.github.io/projects/ptk-downloads/1.29.3/ptk-1.29.3.zip">Offline ZIP</a></div>
+  <label for="versions">Manual version</label><select id="versions"><option selected>1.29.4</option><option>1.29.3</option><option>1.29.2</option><option>1.29.1</option><option>1.29.0</option></select><div class="downloads"><a href="https://andrewalscher.github.io/projects/ptk-downloads/1.29.4/ptk-1.29.4.pdf">Manual PDF</a><a href="https://andrewalscher.github.io/projects/ptk-downloads/1.29.4/ptk-1.29.4.zip">Offline ZIP</a></div>
   <label for="search">Search this version</label>
   <input id="search" type="search" placeholder="Search guides and versions" autocomplete="off">
   <div id="count" role="status" aria-live="polite"></div>
@@ -65,6 +65,7 @@
 <a href="#refactoring-history">Refactoring history</a>
 <a href="#infrastructure-history">Infrastructure history</a>
 <h2>Release notes</h2>
+<a href="#what-changed-in-1294">1.29.4</a>
 <a href="#what-changed-in-1293">1.29.3</a>
 <a href="#what-changed-in-1292">1.29.2</a>
 <a href="#what-changed-in-1291">1.29.1</a>
@@ -117,7 +118,7 @@
 <a href="#what-changed-in-100">1.0.0</a></nav></details>
 </aside>
 <main id="content">
-  <div class="intro"><small>User manual &nbsp; / &nbsp; 1.29.3</small><h1>Python to Kubernetes</h1><p>Run a Python workflow locally, inspect its resource needs and plan a Kubernetes deployment. Start with the two-task example or jump to a reference.</p><div class="stats"><a href="#ptk-command-list">CLI reference</a><a href="api-1.29.3.html">Python API</a><a href="steps.html">472 steps &amp; substeps</a><a href="tests.html">5,833 tests</a><a href="#releases">50 releases</a></div></div><section id="first-steps"><h2>First steps with PTK</h2><p>Start with a trusted Python file on your own computer. You can inspect how
+  <div class="intro"><small>User manual &nbsp; / &nbsp; 1.29.4</small><h1>Python to Kubernetes</h1><p>Run a Python workflow locally, inspect its resource needs and plan a Kubernetes deployment. Start with the two-task example or jump to a reference.</p><div class="stats"><a href="#ptk-command-list">CLI reference</a><a href="api-1.29.4.html">Python API</a><a href="steps.html">487 steps &amp; substeps</a><a href="tests.html">5,833 tests</a><a href="#releases">51 releases</a></div></div><section id="first-steps"><h2>First steps with PTK</h2><p>Start with a trusted Python file on your own computer. You can inspect how
 tasks connect, run them and compare placements without a Docker daemon,
 cluster, registry or cloud account. PTK imports the workflow during checks
 and planning, so review its top-level code and imports before using it.</p>
@@ -135,14 +136,14 @@ source .venv/bin/activate
 <p>Then use the active environment on either system. The installation needs
 access to the distribution and its dependencies. The commands after it
 work offline.</p>
-<pre><code class="language-text">python -m pip install python-to-kubernetes-framework==1.29.3
+<pre><code class="language-text">python -m pip install python-to-kubernetes-framework==1.29.4
 python -m pip check
 ptk --version
 ptk manual
 ptk manual --search &quot;hourly cost&quot;
 </code></pre>
-<p>Expect <code>1.29.3</code>. Use <code>ptk manual first-steps</code> to reopen this chapter.
-The manual ships with each 1.29.3 installation and requires no account.
+<p>Expect <code>1.29.4</code>. Use <code>ptk manual first-steps</code> to reopen this chapter.
+The manual ships with each 1.29.4 installation and requires no account.
 For the full set of options, use <code>ptk --help</code> or <code>ptk run --help</code>.</p>
 <h4>Run two tasks</h4>
 <pre><code class="language-text">ptk init hello
@@ -201,8 +202,8 @@ the diagrams and <code>budget.txt</code>. The script verifies the expected refus
 <p>Use CPython 3.12. Download the matching wheel from PyPI before going
 offline, or use the same trusted wheel you installed. The second command
 runs the complete rehearsal in a new session with that local wheel.</p>
-<pre><code class="language-bash">python -m pip download --only-binary=:all: --no-deps python-to-kubernetes-framework==1.29.3
-python rehearse.py --framework-wheel python_to_kubernetes_framework-1.29.3-py3-none-any.whl
+<pre><code class="language-bash">python -m pip download --only-binary=:all: --no-deps python-to-kubernetes-framework==1.29.4
+python rehearse.py --framework-wheel python_to_kubernetes_framework-1.29.4-py3-none-any.whl
 </code></pre>
 <p>The script runs <code>ptk package</code> with <code>--verify-local</code> against the saved
 plan. Compare <code>local_verification.return_value</code> in <code>replay.json</code> with
@@ -216,7 +217,7 @@ unneeded local wheel. Remove the demo directory only after saving your
 edits. There is no cluster to tear down.</p>
 </section>
 <section id="platforms"><h2>Platforms and limits</h2><p>Use <code>ptk --version</code> and <code>python --version</code> to identify your environment.
-PTK 1.29.3 requires Python 3.12 or newer. The Linux core compatibility
+PTK 1.29.4 requires Python 3.12 or newer. The Linux core compatibility
 matrix covers CPython 3.12 through 3.15. Use 3.12 for the demo worker
 rehearsal and default worker images. Optional model and array packages
 have their own Python and platform requirements.</p>
@@ -305,7 +306,7 @@ In an empty directory, use Bash to create a virtual environment and install
 PTK from PyPI. This example uses Python 3.12.</p>
 <pre><code class="language-bash">python3.12 -m venv .venv
 source .venv/bin/activate
-python -m pip install python-to-kubernetes-framework==1.29.3
+python -m pip install python-to-kubernetes-framework==1.29.4
 </code></pre>
 <p>Save this code as <code>hello.py</code> in the same directory.</p>
 <pre><code class="language-python">from ptk import task
@@ -348,7 +349,7 @@ is named <code>python-to-kubernetes-framework</code>. Import the task decorator 
 CPython 3.12, 3.13, 3.14 and 3.15. Use Python 3.12 for the pinned research
 environments and generated worker images.</p>
 <p>The <a href="#releases">release index</a> covers every PTK version from 1.0.0
-through 1.29.3. Some versions were tagged in Git and reached the package
+through 1.29.4. Some versions were tagged in Git and reached the package
 indexes as part of a later release.</p>
 <p>Read the <a href="#first-steps">user manual</a>, the <a href="#refactoring-history">refactoring history</a>, the <a href="#infrastructure-history">infrastructure history</a> or the <a href="#ptk-command-list">command list</a>. After installation, <code>ptk manual</code> also works offline.</p>
 </section>
@@ -595,8 +596,8 @@ indexes as part of a later release.</p>
 <section id="install-with-python-312-or-newer"><h2>Install with Python 3.12 or newer</h2><p>Choose Python 3.12 through 3.15 for the core package. The examples use Python 3.12.</p>
 <pre><code class="language-bash">python3.12 -m venv .venv
 . .venv/bin/activate
-python -m pip install python-to-kubernetes-framework==1.29.3
-ptk --version  # 1.29.3
+python -m pip install python-to-kubernetes-framework==1.29.4
+ptk --version  # 1.29.4
 </code></pre>
 <p>The core install runs Python workflows, synthetic placement examples and the small galaxy CPU fixture. Install optional data support as needed.
 On Python 3.15 you can use the core package and <code>arrays</code>. For <code>galaxy-data</code>
@@ -611,20 +612,20 @@ and TensorFlow wheels.</p>
 </thead>
 <tbody>
 <tr>
-<td><code>python -m pip install 'python-to-kubernetes-framework[arrays]==1.29.3'</code></td>
+<td><code>python -m pip install 'python-to-kubernetes-framework[arrays]==1.29.4'</code></td>
 <td>NumPy arrays in PTK artifact storage and communication.</td>
 </tr>
 <tr>
-<td><code>python -m pip install 'python-to-kubernetes-framework[galaxy-data]==1.29.3'</code></td>
+<td><code>python -m pip install 'python-to-kubernetes-framework[galaxy-data]==1.29.4'</code></td>
 <td>NumPy and h5py for reading and transforming HDF5 galaxy images. For scientific inference also supply the verified model, dataset and a CUDA-enabled PyTorch build compatible with the target NVIDIA device.</td>
 </tr>
 <tr>
-<td><code>python -m pip install 'python-to-kubernetes-framework[keras-models]==1.29.3'</code></td>
+<td><code>python -m pip install 'python-to-kubernetes-framework[keras-models]==1.29.4'</code></td>
 <td>Exchange a trained TensorFlow Keras model between workers through HDF5 using a shared local model factory.</td>
 </tr>
 </tbody>
 </table>
-<p>For PyTorch tensor exchange, select the appropriate PyTorch build for your machine first, then install <code>python-to-kubernetes-framework[torch-models]==1.29.3</code>. For optional stream metrics install <code>python-to-kubernetes-framework[telemetry]==1.29.3</code>. Neither extra is required for the starter workflow.</p>
+<p>For PyTorch tensor exchange, select the appropriate PyTorch build for your machine first, then install <code>python-to-kubernetes-framework[torch-models]==1.29.4</code>. For optional stream metrics install <code>python-to-kubernetes-framework[telemetry]==1.29.4</code>. Neither extra is required for the starter workflow.</p>
 </section>
 <section id="first-workflow-with-the-cli"><h2>First workflow with the CLI</h2><p>In the activated environment, open an empty working directory and run these commands.</p>
 <pre><code class="language-bash">ptk --help
@@ -737,7 +738,7 @@ image. To build just the worker, pass the matching wheel and digest file
 to <code>ptk stream package</code>, or include them and the pull Secret name in
 <code>ptk stream apply --preview</code>. Registry access is separate from pip
 installation. Never put tokens in the facts file.</p>
-<p><strong>Build your own images with PTK 1.29.3.</strong> The cluster pulls images from your registry. Build the workers with your application source and PTK 1.29.3 installed. You can use that image as <code>ptk_image</code> for the Python services. For <code>actuator_image</code>, download and unpack the matching PyPI source archive using the commands below. From its extracted directory, build and push the Go controller with <code>docker buildx build --platform linux/amd64 --push -t &quot;$ACTUATOR_IMAGE&quot; examples/article3/step3_10/controller</code>, where <code>$ACTUATOR_IMAGE</code> is a destination in your registry. <a href="#source-archive-examples">Download the image build context</a></p>
+<p><strong>Build your own images with PTK 1.29.4.</strong> The cluster pulls images from your registry. Build the workers with your application source and PTK 1.29.4 installed. You can use that image as <code>ptk_image</code> for the Python services. For <code>actuator_image</code>, download and unpack the matching PyPI source archive using the commands below. From its extracted directory, build and push the Go controller with <code>docker buildx build --platform linux/amd64 --push -t &quot;$ACTUATOR_IMAGE&quot; examples/article3/step3_10/controller</code>, where <code>$ACTUATOR_IMAGE</code> is a destination in your registry. <a href="#source-archive-examples">Download the image build context</a></p>
 </section>
 <section id="approve-a-batch-and-follow-a-run"><h2>Approve a batch and follow a run</h2><p>For a prepared live package, <code>ptk deploy --package gke-workers --context &quot;$CTX&quot; --preflight --record batch-run</code> checks bindings and permissions without submitting workloads. For a combined submission, use <code>ptk apply --preview --package gke-workers --context &quot;$CTX&quot; --output submission</code>. Inspect the package, target and printed digest. After approval, <code>ptk apply --confirm-plan &quot;$APPROVAL&quot; --context &quot;$CTX&quot; --output submission</code> publishes images to the registry and deploys to the prepared cluster. Charges can apply.</p>
 <p>Read <code>ptk status submission/run --watch</code> in another terminal once the record appears. Use <code>--until-complete</code> in scripts. Inspect <code>ptk results submission/run</code> before cleanup. For a dedicated GKE cluster, <code>ptk cleanup run-gke --preview</code> shows its separate provisioning digest. Confirming that digest with <code>--confirm-plan</code> deletes the whole cluster.</p>
@@ -807,7 +808,7 @@ kubectl -n science port-forward --address 127.0.0.1 service/ptk-dashboard-visits
 <p>Keep that terminal open. On the same laptop, visit <code>http://127.0.0.1:8080/#pipeline</code>. In Google Cloud Shell, choose <strong>Web Preview → Preview on port 8080</strong> and then <strong>Pipeline queues</strong>.</p>
 <p>Add <code>--topology</code> to see which nodes host this stream’s Pods and which tasks their containers run. It reads the Kubernetes node list and the selected namespace’s stream-labelled Pods. The map shows unassigned Pods and marks incomplete data when these lists are unavailable.</p>
 </section>
-<section id="open-ptk-monitor-on-gke-or-across-regions"><h2>Open PTK Monitor on GKE or across regions</h2><p>With PTK 1.29.3 you can add <code>--deploy-monitor</code> to both <code>ptk plan</code> and <code>ptk provision</code> for a new cluster. The planner reserves one monitor replica on a selected worker (250m CPU, 256 MiB, zero GPUs) and includes its needs in machine selection. On an existing cluster, use <code>ptk monitor install --context NAME --namespace NAMESPACE</code> to add just the viewer, or append the flag to the workload deployment. For example, deploy your live batch package to a context that already exists.</p>
+<section id="open-ptk-monitor-on-gke-or-across-regions"><h2>Open PTK Monitor on GKE or across regions</h2><p>With PTK 1.29.4 you can add <code>--deploy-monitor</code> to both <code>ptk plan</code> and <code>ptk provision</code> for a new cluster. The planner reserves one monitor replica on a selected worker (250m CPU, 256 MiB, zero GPUs) and includes its needs in machine selection. On an existing cluster, use <code>ptk monitor install --context NAME --namespace NAMESPACE</code> to add just the viewer, or append the flag to the workload deployment. For example, deploy your live batch package to a context that already exists.</p>
 <pre><code class="language-bash">ptk deploy --package gke-workers --context &quot;$CTX&quot; --deploy-monitor
 </code></pre>
 <p>For a stream with a dashboard enabled in its facts, use <code>ptk stream render --monitor-plan gke-plan.json</code> alongside the ordinary render arguments when preparing that stream for a <strong>new monitored GKE cluster</strong>. This binds the viewer to the reservation in the exact plan that <code>ptk deploy --stream ... --provision-plan gke-plan.json ... --deploy-monitor</code> will use. An ordinary existing-cluster deployment can use its rendered viewer directly.</p>
@@ -860,9 +861,9 @@ ptk monitor --context &quot;$WEST&quot; --context &quot;$CENTRAL&quot; --namespa
 <section id="interpret-a-queue-ramp"><h2>Interpret a queue ramp</h2><p>Run <code>ptk experiment article3 --help</code> for queue options. A ramp with <code>--rates</code> checks completions during production and overall throughput. A small batch can finish after input stops. Use <code>--drain-only</code> to diagnose delivery in that case. Its summary never certifies a sustained rate.</p>
 </section>
 <section id="source-archive-examples"><h2>Source archive examples</h2><p>Obtain the companion source archive for the same version from the PyPI release's <strong>Download files</strong> section or use the following command after installing the wheel. Extract it and change into the directory containing <code>pyproject.toml</code>.</p>
-<pre><code class="language-bash">python -m pip download --no-deps --no-binary=python-to-kubernetes-framework python-to-kubernetes-framework==1.29.3
-tar -xzf python_to_kubernetes_framework-1.29.3.tar.gz
-cd python_to_kubernetes_framework-1.29.3
+<pre><code class="language-bash">python -m pip download --no-deps --no-binary=python-to-kubernetes-framework python-to-kubernetes-framework==1.29.4
+tar -xzf python_to_kubernetes_framework-1.29.4.tar.gz
+cd python_to_kubernetes_framework-1.29.4
 </code></pre>
 <p>From the extracted directory, plan the four annotated tasks on three N1 nodes. You can copy <code>examples/quickstart/tasks.py</code> to your own project and use the same installed command.</p>
 <pre><code class="language-bash">ptk plan examples/quickstart/tasks.py --platform=gcp --node_families=n1 --zone=us-west1-c --num_nodes=3
@@ -907,7 +908,7 @@ The wheel and source distribution include <code>LICENSE</code> and <code>NOTICE<
 The source archive includes <code>SECURITY.md</code> with instructions for reporting
 a problem privately. Remove credentials and personal data from reports.</p>
 <p>For research using PTK, the suggested software citation is <strong>Andrey Alscher.
-PTK (Python to Kubernetes), version 1.29.3. Computer software.</strong> The source
+PTK (Python to Kubernetes), version 1.29.4. Computer software.</strong> The source
 archive includes <code>CITATION.cff</code> and <code>CITATION.bib</code>. Citation is voluntary.</p>
 <p>For the methods you used, see the papers by Andrey Nagiyev, Enes Bajrovic
 and Siegfried Benkner.</p>
@@ -1025,7 +1026,7 @@ and Siegfried Benkner.</p>
 </tbody>
 </table>
 </section>
-<section id="infrastructure-history"><h2>Infrastructure history</h2><p><a href="#what-changed-in-1291">PTK 1.29.1</a> introduced I_1–I_15. <a href="#what-changed-in-1292">PTK 1.29.2</a> added I_16–I_35. <a href="#what-changed-in-1293">PTK 1.29.3</a> adds I_36–I_50. The research team maintains these tools separately from the installed Python commands. Find standalone copies of the <a href="https://github.com/AndrewAlscher/ptk_docs">versioned public guides</a>.</p>
+<section id="infrastructure-history"><h2>Infrastructure history</h2><p><a href="#what-changed-in-1291">PTK 1.29.1</a> introduced I_1–I_15. <a href="#what-changed-in-1292">PTK 1.29.2</a> added I_16–I_35. <a href="#what-changed-in-1293">PTK 1.29.3</a> added I_36–I_50. <a href="#what-changed-in-1294">PTK 1.29.4</a> adds I_51–I_65. The research team maintains these tools separately from the installed Python commands. Find standalone copies of the <a href="https://github.com/AndrewAlscher/ptk_docs">versioned public guides</a>.</p>
 <table>
 <thead>
 <tr>
@@ -1285,9 +1286,92 @@ and Siegfried Benkner.</p>
 <td>Review infrastructure health in one dashboard</td>
 <td>Combine release, security, cost, recovery and operations reports while keeping missing observations visible.</td>
 </tr>
+<tr>
+<td>I_51</td>
+<td>Rehearse a remote launch without allocating GPUs</td>
+<td>Check the actual service environment, storage, backup and observer before approving a paid campaign.</td>
+</tr>
+<tr>
+<td>I_52</td>
+<td>Encrypt and replay complete scientific records</td>
+<td>Protect the native study separately from the launcher receipt and verify the restored measurements.</td>
+</tr>
+<tr>
+<td>I_53</td>
+<td>Reconcile interrupted campaigns before recovery</td>
+<td>Match the recorded campaign to current resources, operations and spending reservations before deciding how to recover.</td>
+</tr>
+<tr>
+<td>I_54</td>
+<td>Collect storage, spending and alert observations</td>
+<td>Check the target storage, billing records and delivery evidence when preparing a permit.</td>
+</tr>
+<tr>
+<td>I_55</td>
+<td>Protect additional scientific rounds and retries</td>
+<td>Require an explicit review for later repetitions and reuse the original reservation for an eligible retry.</td>
+</tr>
+<tr>
+<td>I_56</td>
+<td>Scan candidate dependencies before publication</td>
+<td>Check the signed release inputs for known vulnerabilities before allowing either package upload.</td>
+</tr>
+<tr>
+<td>I_57</td>
+<td>Scan both architectures after image publication</td>
+<td>Use the signed inventory to scan the published runtime images on AMD64 and ARM64.</td>
+</tr>
+<tr>
+<td>I_58</td>
+<td>Pin runtime image inputs by digest</td>
+<td>Verify base images and platform-specific Python wheels against reviewed hashes during the build.</td>
+</tr>
+<tr>
+<td>I_59</td>
+<td>Isolate failed dependency updates</td>
+<td>Test individual changes from failed dependency groups before selecting an update for review.</td>
+</tr>
+<tr>
+<td>I_60</td>
+<td>Rotate signing keys and reject revoked keys</td>
+<td>Keep historical pins intact, block a compromised key and check its replacement before signing a new release.</td>
+</tr>
+<tr>
+<td>I_61</td>
+<td>Collect reports and refresh the private dashboard</td>
+<td>Refresh the dashboard on a schedule and show missing or failed observations instead of carrying forward a previous success.</td>
+</tr>
+<tr>
+<td>I_62</td>
+<td>Validate infrastructure settings by environment</td>
+<td>Select a named profile and check its project, host and storage settings before use.</td>
+</tr>
+<tr>
+<td>I_63</td>
+<td>Set up the campaign runner and independent observer</td>
+<td>Prepare the two Linux hosts for their distinct duties and check the installed configuration.</td>
+</tr>
+<tr>
+<td>I_64</td>
+<td>Measure recovery time and potential data loss</td>
+<td>Compare elapsed recovery time and the age of the restored evidence with the approved recovery objectives.</td>
+</tr>
+<tr>
+<td>I_65</td>
+<td>Qualify each release against its evidence</td>
+<td>Report verified capabilities and name the operational checks that still lack evidence.</td>
+</tr>
 </tbody>
 </table>
-</section><div id="releases" class="intro"><small>Newest first</small><h2>Release notes</h2><p><a href="steps.html?q=Before%201.0.0">Explore the work before 1.0.0</a></p></div><section id="what-changed-in-1293"><h2>1.29.3</h2><ul>
+</section><div id="releases" class="intro"><small>Newest first</small><h2>Release notes</h2><p><a href="steps.html?q=Before%201.0.0">Explore the work before 1.0.0</a></p></div><section id="what-changed-in-1294"><h2>1.29.4</h2><ul>
+<li>The <code>keras-models</code> extra uses Keras 3.15.0. Preserve historical study records and verify compatibility before using a new environment.</li>
+<li>Review <a href="#infrastructure-history">infrastructure steps I_51–I_65</a> for remote launch rehearsals, private backups, recovery drills and spending checks. These operator tools run from a trusted checkout.</li>
+<li>Scan candidate dependencies before publication and check both runtime architectures against the signed inventory.</li>
+<li>Pin image inputs, isolate failing updates and rotate signing keys while preserving earlier release records.</li>
+<li>Review the evidence for each release capability and see which live checks are still outstanding.</li>
+</ul>
+<div class="actions"><a href="steps.html?q=1.29.4">Explore steps in 1.29.4 →</a></div></section>
+<section id="what-changed-in-1293"><h2>1.29.3</h2><ul>
 <li>Review <a href="#infrastructure-history">infrastructure steps I_36–I_50</a> for protected pilots, remote execution and recovery after interruption. Operators configure these tools separately from a trusted research checkout.</li>
 <li>Verify restored scientific results, preserve independent encrypted backups and rehearse Terraform state recovery.</li>
 <li>Review health and spending together, test alert delivery and use managed secrets and release signing keys.</li>
@@ -1601,9 +1685,9 @@ and Siegfried Benkner.</p>
   <footer>
     <a href="https://andrewalscher.github.io/projects/">PTK project</a> ·
     <a href="https://github.com/AndrewAlscher/ptk_docs">Documentation repository</a> ·
-    <a href="https://pypi.org/project/python-to-kubernetes-framework/1.29.3/">PyPI 1.29.3</a> ·
-    <a href="https://test.pypi.org/project/python-to-kubernetes-framework/1.29.3/">TestPyPI</a>
-    <p>Published wheel SHA-256 <code>cf700fc748f0fa5465ada4b2e43a560b9dd8a53baa3a4ffe0302e9d90aa9875e</code></p>
+    <a href="https://pypi.org/project/python-to-kubernetes-framework/1.29.4/">PyPI 1.29.4</a> ·
+    <a href="https://test.pypi.org/project/python-to-kubernetes-framework/1.29.4/">TestPyPI</a>
+    <p>Published wheel SHA-256 <code>52942fe652396f7fccbe53cc1877780612a67cf64424f15570c7acbb04e94b24</code></p>
   </footer>
 </main>
 </div>
