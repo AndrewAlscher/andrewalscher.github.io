@@ -21,7 +21,7 @@ _CHAPTERS = {"first-steps", "latency", "platforms", "troubleshooting"}
 _PATCHES = {12: 1, 14: 1, 15: 1, 17: 1, 19: 1, 21: 1, 22: 1, 23: 1, 24: 1, 27: 7, 28: 1, 29: 1}
 _HISTORY = {(1, minor, patch) for minor in range(30) for patch in range(_PATCHES.get(minor, 0) + 1)}
 _VERSION = re.compile(r"(\d+)\.(\d+)\.(\d+)\.html")
-_TABLES = {"steps": (502, "id"), "tests": (5913, "group")}
+_TABLES = {"steps": (517, "id"), "tests": (5928, "group")}
 
 
 def _files(root):
