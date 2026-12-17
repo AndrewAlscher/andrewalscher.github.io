@@ -3,15 +3,23 @@ const links = [...document.querySelectorAll('aside nav a')];
 const chapters = [...document.querySelectorAll('main section')];
 const editions = document.querySelector('#versions');
 if (editions) {
+  const currentVersion = editions.value;
   const api = editions.hasAttribute('data-api');
+  const overview = editions.hasAttribute('data-release');
   const contents = document.querySelector('details');
   const narrow = matchMedia('(max-width:760px)');
-  const resize = () => { contents.open = !narrow.matches; };
+  const resize = () => { if (contents) contents.open = !narrow.matches; };
   resize();
   narrow.addEventListener('change', resize);
 
-  editions.addEventListener('change', event => {
-    location.href = (api ? 'api-' : '') + event.target.value + '.html' + location.hash;
+  editions.addEventListener('change', () => {
+    const option = editions.selectedOptions[0];
+    const target = option.dataset.href || (api ? 'api-' : '') + option.value + '.html';
+    const preserve = location.hash === '#releases' ||
+      (!overview && !target.startsWith('release-') && !location.hash.startsWith('#what-changed-'));
+    // Let Back restore the version of this page, not the next one.
+    editions.value = currentVersion;
+    location.href = target + (preserve ? location.hash : '');
   });
   const entries = api ? [...document.querySelectorAll('main article')] : chapters;
   const corpus = entries.map(entry => (entry.id + ' ' + entry.textContent).toLowerCase().replace(/\s+/g,' '));
@@ -25,7 +33,7 @@ if (editions) {
       if (entry.hidden) return;
       hits.add('#' + entry.closest('section').id);
       matches++;
-      const details = api && entry.querySelector('details');
+      const details = entry.querySelector(api ? 'details' : '.release-detail');
       if (details) details.open = Boolean(query);
     });
     if (api) {
@@ -36,11 +44,11 @@ if (editions) {
     document.querySelectorAll('nav h2,.intro').forEach(el => { el.hidden = !!query; });
     const label = api ? ' API results' : ' matching sections';
     document.querySelector('#count').textContent = query ? (matches ? matches + label : 'No matches. Try a shorter search.') : '';
-    if (query) contents.open = true; else resize();
+    if (query && contents) contents.open = true; else resize();
   }
   search.addEventListener('input', () => { filter(); window.scrollTo(0,0); });
   function focusChapter() {
-    const fragment = location.hash || (api ? '#examples' : '#first-steps');
+    const fragment = location.hash || (api ? '#examples' : overview ? '' : '#first-steps');
     const releases = fragment === '#releases' || fragment.startsWith('#what-changed-');
     const tabs = document.querySelectorAll('.tabs a');
     tabs.forEach(tab => tab.removeAttribute('aria-current'));

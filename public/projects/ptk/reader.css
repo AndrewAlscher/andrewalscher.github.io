@@ -127,3 +127,8 @@ dd{margin:4px 0 12px;color:var(--text)}
  th,td,tr td:first-child,tr th:first-child{min-width:0;padding:4pt}
  tr,pre,footer{break-inside:avoid}
 }
+.release-detail{margin:1rem 0}
+.release-detail summary{cursor:pointer;font-weight:650;color:var(--green)}
+.release-detail[open] summary{margin-bottom:1rem}
+code.wheel-hash{overflow-wrap:anywhere;white-space:normal}
+@media print{.release-detail:not([open]){display:none}}

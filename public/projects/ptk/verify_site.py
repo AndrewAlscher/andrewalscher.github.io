@@ -13,13 +13,14 @@ import json
 from pathlib import Path
 import re
 import sys
-from urllib.parse import unquote, urlsplit
+from urllib.parse import parse_qs, unquote, urlsplit
 
 
 _CHAPTERS = {"first-steps", "latency", "platforms", "troubleshooting"}
 # PTK recorded a summary for each minor version, plus these patch releases.
-_PATCHES = {12: 1, 14: 1, 15: 1, 17: 1, 19: 1, 21: 1, 22: 1, 23: 1, 24: 1, 27: 7, 28: 1, 29: 1}
+_PATCHES = {12: 1, 14: 1, 15: 1, 17: 1, 19: 1, 21: 1, 22: 1, 23: 1, 24: 1, 27: 7, 28: 1, 29: 6}
 _HISTORY = {(1, minor, patch) for minor in range(30) for patch in range(_PATCHES.get(minor, 0) + 1)}
+_RELEASE_PAGES = {v: "release-" + ".".join(map(str, v)) + ".html" for v in _HISTORY if v < (1, 29, 0)}
 _VERSION = re.compile(r"(\d+)\.(\d+)\.(\d+)\.html")
 _TABLES = {"steps": (517, "id"), "tests": (5928, "group")}
 
@@ -72,10 +73,35 @@ class _Page(HTMLParser):
         self.sections = set()
         self.links = []
         self.scripts = set()
+        self.editions = []
+        self.in_editions = False
+        self.catalogue_links = []
+        self.catalogue_counts = {}
+        self.catalogue = None
+        self.release = None
         self.feed(content.decode("utf-8"))
         self.close()
 
     def handle_starttag(self, tag, attrs):
+        if tag == "section":
+            section = dict(attrs).get("id", "")
+            self.release = section.removeprefix("what-changed-in-") if section.startswith("what-changed-in-") else None
+        if tag == "select":
+            self.in_editions = dict(attrs).get("id") == "editions"
+        elif tag == "option" and self.in_editions:
+            self.editions.append(dict(attrs))
+        elif tag == "a":
+            url = urlsplit(dict(attrs).get("href") or "")
+            if url.path in ("steps.html", "tests.html"):
+                query = parse_qs(url.query, keep_blank_values=True)
+                self.catalogue = url.path.removesuffix(".html")
+                if self.release:
+                    pin = query.get("v", [])
+                    if len(pin) != 1 or not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", pin[0]) or (
+                            pin[0].replace(".", "") != self.release):
+                        raise ValueError(f"Wrong catalogue edition in {self.name}")
+                else:
+                    self.catalogue_links.append((self.catalogue, query.get("v")))
         for key, value in attrs:
 
             if key == "id":
@@ -91,6 +117,27 @@ class _Page(HTMLParser):
                 if not value:
                     raise ValueError(f"Empty {key} in {self.name}")
                 self.links.append((tag, key, value))
+
+    def handle_endtag(self, tag):
+        if tag == "section":
+            self.release = None
+        if tag == "select":
+            self.in_editions = False
+        elif tag == "a":
+            self.catalogue = None
+
+    def handle_data(self, data):
+        if self.catalogue and (match := re.match(r"\s*([0-9][0-9,]*)\s+", data)):
+            self.catalogue_counts[self.catalogue] = int(match[1].replace(",", ""))
+
+    def check_catalogues(self, version, counts):
+        """Check both entry tabs, release filters and visible counts for the selected edition."""
+        if {name for name, _ in self.catalogue_links} != counts.keys():
+            raise ValueError(f"Missing catalogue navigation in {self.name}")
+        if any(selected != [version] for _, selected in self.catalogue_links):
+            raise ValueError(f"Wrong catalogue edition in {self.name}")
+        if not self.name.startswith("api-") and self.catalogue_counts != counts:
+            raise ValueError(f"Wrong catalogue counts in {self.name}")
 
     def check_links(self, files, pages):
         for tag, key, link in self.links:
@@ -132,7 +179,49 @@ def _rows(content, name, minimum, key):
     if key == "id" and len({row[key] for row in rows}) != len(rows):
         raise ValueError("Duplicate step identifiers")
 
-    return len(rows)
+    return rows
+
+
+def _check_editions(pages, notes, tables, report):
+    """Reconstruct edition totals from the offline rows, including retired tests only in their own releases."""
+    versions = sorted(notes)
+    labels = [".".join(map(str, v)) for v in versions]
+    counts = {label: dict.fromkeys(tables, 0) for label in labels}
+    for name, rows in tables.items():
+        latest = 0
+        for row in rows:
+            bits = row.get("editions")
+            if not isinstance(bits, str) or len(bits) != len(labels) or not re.fullmatch("[01]*1[01]*", bits):
+                raise ValueError(f"Invalid edition membership in {name}.js")
+            latest += bits[-1] == "1"
+            if name == "tests" and row["group"] == "Infrastructure checks":
+                continue
+            for label, bit in zip(labels, bits):
+                counts[label][name] += bit == "1"
+        if latest < _TABLES[name][0]:
+            raise ValueError(f"Incomplete current edition in {name}.js")
+        report[name] = latest
+
+    for name in tables:
+        options = pages[name + ".html"].editions
+        if [o.get("value") for o in options] != labels[::-1]:
+            raise ValueError(f"Missing or misordered editions in {name}.html")
+        for option in options:
+            label = option["value"]
+            if any(option.get("data-" + key) != str(n) for key, n in counts[label].items()):
+                raise ValueError(f"Wrong catalogue totals for PTK {label} in {name}.html")
+
+    for version, label in zip(versions, labels):
+        if version in _RELEASE_PAGES:
+            target = _RELEASE_PAGES[version]
+            if target not in pages or not {"releases", notes[version]} <= pages[target].ids:
+                raise ValueError(f"Missing release overview or anchor for PTK {label}")
+            pages[target].check_catalogues(label, counts[label])
+        else:
+            for target in (f"{label}.html", f"api-{label}.html"):
+                if target not in pages:
+                    raise ValueError(f"Missing manual or API for PTK {label}")
+                pages[target].check_catalogues(label, counts[label])
 
 
 def verify(root: Path) -> dict:
@@ -165,12 +254,16 @@ def verify(root: Path) -> dict:
         if later := (set(notes.values()) - expected) & page.sections:
             raise ValueError(f"Unexpected later release sections in {name}: {sorted(later)}")
     report = {"files": len(files), "versions": len(versions), "latest": newest.removesuffix(".html")}
+    tables = {}
     for name, (minimum, field) in _TABLES.items():
         filename = name + ".js"
 
         if filename not in pages[name + ".html"].scripts:
             raise ValueError(f"Missing script reference to {filename}")
-        report[name] = _rows(files[filename], name, minimum, field)
+        tables[name] = _rows(files[filename], name, minimum, field)
+        report[name] = len(tables[name])
+    if max(versions) >= (1, 29, 6):
+        _check_editions(pages, notes, tables, report)
 
     return report
 

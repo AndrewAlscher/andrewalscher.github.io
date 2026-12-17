@@ -29,13 +29,15 @@ The first task returns 4. The second doubles it, so the local run prints **8**. 
 | Search 5,833 test descriptions and 95 infrastructure check summaries | [Test catalogue](https://andrewalscher.github.io/projects/ptk/tests.html) |
 | Check what changed from 1.0.0 through 1.29.6 | [Release history](https://andrewalscher.github.io/projects/ptk/#releases) |
 
-**Versioned manuals** &nbsp; [1.29.6](https://andrewalscher.github.io/projects/ptk/1.29.6.html) · [1.29.5](https://andrewalscher.github.io/projects/ptk/1.29.5.html) · [1.29.4](https://andrewalscher.github.io/projects/ptk/1.29.4.html) · [1.29.3](https://andrewalscher.github.io/projects/ptk/1.29.3.html) · [1.29.2](https://andrewalscher.github.io/projects/ptk/1.29.2.html) · [1.29.1](https://andrewalscher.github.io/projects/ptk/1.29.1.html) · [1.29.0](https://andrewalscher.github.io/projects/ptk/1.29.0.html)
+Use the release selector on any page to explore PTK from [1.0.0](https://andrewalscher.github.io/projects/ptk/release-1.0.0.html) onwards. Earlier editions combine the published release notes with the guides available by that release. The test catalogue follows the documented tests for each version, including checks that were later removed. Infrastructure summaries are counted separately.
+
+**Full manuals and API references** &nbsp; [1.29.6](https://andrewalscher.github.io/projects/ptk/1.29.6.html) · [1.29.5](https://andrewalscher.github.io/projects/ptk/1.29.5.html) · [1.29.4](https://andrewalscher.github.io/projects/ptk/1.29.4.html) · [1.29.3](https://andrewalscher.github.io/projects/ptk/1.29.3.html) · [1.29.2](https://andrewalscher.github.io/projects/ptk/1.29.2.html) · [1.29.1](https://andrewalscher.github.io/projects/ptk/1.29.1.html) · [1.29.0](https://andrewalscher.github.io/projects/ptk/1.29.0.html)
 
 [Project overview](https://andrewalscher.github.io/projects/) · [PyPI](https://pypi.org/project/python-to-kubernetes-framework/) · [TestPyPI](https://test.pypi.org/project/python-to-kubernetes-framework/)
 
 ## Read offline and verify consistency
 
-Choose a printable manual or a searchable offline reader. Extract the whole ZIP, then open `START.html` for the chosen edition. Each archive includes the other manuals, their Python references and the shared catalogues. Search and the example previews work locally.
+Choose a printable manual or a searchable offline reader. Extract the whole ZIP, then open `START.html` for the chosen edition. Each archive includes all manuals, Python references, release overviews and both searchable catalogues. Search and the example previews work locally.
 
 | PTK | Print | Read offline |
 | --- | --- | --- |
