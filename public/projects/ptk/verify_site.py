@@ -18,11 +18,11 @@ from urllib.parse import parse_qs, unquote, urlsplit
 
 _CHAPTERS = {"first-steps", "latency", "platforms", "troubleshooting"}
 # PTK recorded a summary for each minor version, plus these patch releases.
-_PATCHES = {12: 1, 14: 1, 15: 1, 17: 1, 19: 1, 21: 1, 22: 1, 23: 1, 24: 1, 27: 7, 28: 1, 29: 6}
+_PATCHES = {12: 1, 14: 1, 15: 1, 17: 1, 19: 1, 21: 1, 22: 1, 23: 1, 24: 1, 27: 7, 28: 1, 29: 7}
 _HISTORY = {(1, minor, patch) for minor in range(30) for patch in range(_PATCHES.get(minor, 0) + 1)}
 _RELEASE_PAGES = {v: "release-" + ".".join(map(str, v)) + ".html" for v in _HISTORY if v < (1, 29, 0)}
 _VERSION = re.compile(r"(\d+)\.(\d+)\.(\d+)\.html")
-_TABLES = {"steps": (517, "id"), "tests": (5928, "group")}
+_TABLES = {"steps": (532, "id"), "tests": (5943, "group")}
 
 
 def _files(root):
@@ -230,6 +230,8 @@ def verify(root: Path) -> dict:
     pages = {name: _Page(name, content) for name, content in files.items() if name.endswith(".html")}
     versions = {tuple(map(int, match.groups())): name for name in pages if (match := _VERSION.fullmatch(name))}
     newest = versions[max(versions)]
+    if max(versions) >= (1, 29, 7) and "install_ptk.py" not in files:
+        raise ValueError("Missing public installation tool")
     if max(versions) >= (1, 29, 2):
         missing = {"api-" + name for name in versions.values()} - pages.keys()
         if missing:
