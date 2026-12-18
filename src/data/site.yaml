@@ -12,11 +12,11 @@ themeColor: "#2E5090"
 # CV viewer and download; paths are relative to the site's base URL.
 cv:
   page: "cv/"
-  file: "cv/Andrey-Alscher-CV.pdf?v=20261218-2"
+  file: "cv/Andrey-Alscher-CV.pdf?v=20261218-3"
   downloadName: "Andrey-Alscher-CV.pdf"
   updated: "18 December 2026"
   industry:
-    file: "cv/Andrey-Alscher-Industry-CV.pdf?v=20261218-2"
+    file: "cv/Andrey-Alscher-Industry-CV.pdf?v=20261218-3"
     downloadName: "Andrey-Alscher-Industry-CV.pdf"
     updated: "18 December 2026"
 
