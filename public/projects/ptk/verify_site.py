@@ -19,10 +19,10 @@ from urllib.parse import parse_qs, unquote, urlsplit
 _CHAPTERS = {"first-steps", "latency", "platforms", "troubleshooting"}
 # PTK recorded a summary for each minor version, plus these patch releases.
 _PATCHES = {12: 1, 14: 1, 15: 1, 17: 1, 19: 1, 21: 1, 22: 1, 23: 1, 24: 1, 27: 7, 28: 1, 29: 9}
-_HISTORY = {(1, minor, patch) for minor in range(48) for patch in range(_PATCHES.get(minor, 0) + 1)}
+_HISTORY = {(1, minor, patch) for minor in range(49) for patch in range(_PATCHES.get(minor, 0) + 1)}
 _RELEASE_PAGES = {v: "release-" + ".".join(map(str, v)) + ".html" for v in _HISTORY if v < (1, 29, 0)}
 _VERSION = re.compile(r"(\d+)\.(\d+)\.(\d+)\.html")
-_TABLES = {"steps": (1357, "id"), "tests": (6768, "group")}
+_TABLES = {"steps": (1357, "id"), "tests": (6790, "group")}
 
 
 def _files(root):
