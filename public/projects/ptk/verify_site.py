@@ -18,11 +18,11 @@ from urllib.parse import parse_qs, unquote, urlsplit
 
 _CHAPTERS = {"first-steps", "latency", "platforms", "troubleshooting"}
 # PTK recorded a summary for each minor version, plus these patch releases.
-_PATCHES = {12: 1, 14: 1, 15: 1, 17: 1, 19: 1, 21: 1, 22: 1, 23: 1, 24: 1, 27: 7, 28: 1, 29: 9, 48: 4}
+_PATCHES = {12: 1, 14: 1, 15: 1, 17: 1, 19: 1, 21: 1, 22: 1, 23: 1, 24: 1, 27: 7, 28: 1, 29: 9, 48: 5}
 _HISTORY = {(1, minor, patch) for minor in range(49) for patch in range(_PATCHES.get(minor, 0) + 1)}
 _RELEASE_PAGES = {v: "release-" + ".".join(map(str, v)) + ".html" for v in _HISTORY if v < (1, 29, 0)}
 _VERSION = re.compile(r"(\d+)\.(\d+)\.(\d+)\.html")
-_TABLES = {"steps": (1357, "id"), "tests": (6931, "group")}
+_TABLES = {"steps": (1357, "id"), "tests": (6969, "group")}
 
 
 def _files(root):
@@ -175,6 +175,15 @@ def _rows(content, name, minimum, key):
         if not isinstance(row, dict) or not all(isinstance(row.get(field), str) and row[field].strip()
                                                 for field in (key, "title", "description")):
             raise ValueError(f"Invalid {name} row {index}")
+
+        if name == "tests":
+            more = row.get("additionalFunctions", [])
+            if not isinstance(more, list) or ("additionalFunctions" in row and not more):
+                raise ValueError(f"Invalid test functions in row {index}")
+            names = [row.get("function"), *more]
+            if (not all(isinstance(item, str) and re.fullmatch(r"test_[A-Za-z0-9_]+|Test[A-Za-z]+", item)
+                        for item in names) or names != sorted(set(names), key=str.casefold)):
+                raise ValueError(f"Invalid test functions in row {index}")
 
     if key == "id" and len({row[key] for row in rows}) != len(rows):
         raise ValueError("Duplicate step identifiers")

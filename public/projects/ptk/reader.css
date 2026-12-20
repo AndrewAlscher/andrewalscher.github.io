@@ -66,6 +66,9 @@ footer{padding:30px 0;color:var(--muted);font-size:13px}
 footer code{display:block}
 article{padding:22px 0}
 article h2{font-size:21px;margin:8px 0}
+.test-function{display:block;width:fit-content;max-width:100%;overflow-wrap:anywhere;padding:3px 7px}
+.test-function+.test-function{margin-top:5px}
+.test-function+details summary{cursor:pointer;text-transform:none;letter-spacing:0;font-size:14px}
 article p{margin:7px 0}
 article:target,article.selected{padding-left:16px;border-left:3px solid var(--green)}
 .tag{font-family:ui-monospace,monospace;letter-spacing:0;text-transform:none;font-size:14px}

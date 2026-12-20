@@ -70,9 +70,17 @@ const group = document.querySelector('#group');
 const query = document.querySelector('#search');
 const pageSize = stepsMode ? 12 : 25;
 const keyOf = row => stepsMode ? row.id[0] : row.group;
+function compareNames(left, right) {
+  const a = left.toLowerCase(), b = right.toLowerCase();
+  return a < b ? -1 : a > b ? 1 : 0;
+}
+function byFunction(a, b) {
+  return compareNames(a.function, b.function) || compareNames(a.group, b.group);
+}
+if (!stepsMode) rows.sort(byFunction);
 const groups = new Map();
 for (const row of rows) groups.set(keyOf(row), (groups.get(keyOf(row)) || 0) + 1);
-const keys = stepsMode ? Object.keys(tracks).filter(key => groups.has(key)) : [...groups.keys()].sort();
+const keys = stepsMode ? Object.keys(tracks).filter(key => groups.has(key)) : [...groups.keys()].sort(compareNames);
 group.add(new Option(stepsMode ? 'All tracks' : 'All groups', ''));
 for (const key of keys) group.add(new Option((stepsMode ? tracks[key] : key) + ' (' + groups.get(key) + ')', key));
 if (!stepsMode) {
@@ -82,9 +90,11 @@ if (!stepsMode) {
     'Explore the tests documented for PTK ' + edition + '.' + info +
     ' For the outcome of a particular run, consult its test report.';
 }
+const functionLabel = name => name + '()';
 const corpus = rows.map(row => (stepsMode
   ? [row.id, row.title, row.description, ...row.guide, ...row.groups, ...row.versions]
-  : [row.group, row.title, row.description]).join(' ').toLowerCase());
+  : [row.group, row.title, row.description, functionLabel(row.function),
+     ...(row.additionalFunctions || []).map(functionLabel)]).join(' ').toLowerCase());
 const main = document.querySelector('#results');
 let page = 1;
 
@@ -107,7 +117,21 @@ function article(row) {
   } else {
     card.append(element('span', row.group, 'tag'));
   }
-  card.append(element('h2', row.title), element('p', row.description));
+  card.append(element('h2', row.title));
+  if (!stepsMode) {
+    card.append(element('code', functionLabel(row.function), 'test-function'));
+    if (row.additionalFunctions?.length) {
+      const details = document.createElement('details');
+      const count = row.additionalFunctions.length;
+      details.append(element('summary', count + ' more test function' + (count === 1 ? '' : 's')));
+      for (const name of row.additionalFunctions) {
+        const label = functionLabel(name);
+        details.append(element('code', label, 'test-function'));
+      }
+      card.append(details);
+    }
+  }
+  card.append(element('p', row.description));
   if (stepsMode) {
     for (const paragraph of row.guide) card.append(element('p', paragraph));
     const links = element('div', '', 'actions');
@@ -132,10 +156,20 @@ function render(jump = false) {
   const exactTitle = !stepsMode && /^"[^"]+"$/.test(text);
   const version = stepsMode && /^(Before )?\d+\.\d+\.\d+$/i.test(text);
   const identifier = stepsMode && /^[123RI]_\d+[A-Z]?$/i.test(text);
-  const hits = rows.filter((row, i) => (!group.value || group.value === keyOf(row)) &&
+  let hits = rows.filter((row, i) => (!group.value || group.value === keyOf(row)) &&
     (exactTitle ? row.title.toLowerCase() === text.slice(1, -1).toLowerCase() :
       version ? row.versions.includes(text.replace(/^before/i, 'Before')) :
       identifier ? row.id === text.toUpperCase() : terms.every(term => corpus[i].includes(term))));
+  if (!stepsMode && text && !exactTitle) {
+    // Surface the matching method of a multi-test command before sorting and paging.
+    hits = hits.map(row => {
+      if (!row.additionalFunctions) return row;
+      const names = [row.function, ...row.additionalFunctions];
+      const first = names.find(name => terms.every(term => functionLabel(name).toLowerCase().includes(term)));
+      if (!first || first === row.function) return row;
+      return {...row, function: first, additionalFunctions: names.filter(name => name !== first)};
+    }).sort(byFunction);
+  }
   const last = Math.max(1, Math.ceil(hits.length / pageSize));
   const target = stepsMode ? hits.findIndex(row => row.id === location.hash.slice(1)) : -1;
   if (target >= 0) page = Math.floor(target / pageSize) + 1;
