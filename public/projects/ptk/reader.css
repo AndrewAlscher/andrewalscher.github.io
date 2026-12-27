@@ -164,6 +164,7 @@ code.wheel-hash{overflow-wrap:anywhere;white-space:normal}
 }
 @media print{
  #coverage .coverage-jumps{display:none}
+ #coverage summary{display:block;color:inherit;font:inherit;letter-spacing:normal;text-transform:none}
  #coverage thead{display:table-header-group}
  #coverage th:first-child{width:15%}
  #coverage th:nth-child(2){width:11%}

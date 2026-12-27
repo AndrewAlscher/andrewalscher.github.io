@@ -7,6 +7,7 @@ does not execute JavaScript, contact a server or follow external links.
 """
 
 import argparse
+from collections import Counter
 from hashlib import sha256
 from html.parser import HTMLParser
 import json
@@ -136,7 +137,9 @@ class _Page(HTMLParser):
 
     def handle_data(self, data):
         if self.catalogue and (match := re.match(r"\s*([0-9][0-9,]*)\s+", data)):
-            self.catalogue_counts[self.catalogue] = int(match[1].replace(",", ""))
+            count = int(match[1].replace(",", ""))
+            if self.catalogue_counts.setdefault(self.catalogue, count) != count:
+                raise ValueError(f"Conflicting catalogue counts in {self.name}")
 
     def check_catalogues(self, version, counts):
         """Check both entry tabs, release filters and visible counts for the selected edition."""
@@ -222,6 +225,18 @@ def _check_editions(pages, notes, tables, report):
         # The completeness minimum covers all cards, but the badge counts tests only.
         report[name] = counts[labels[-1]][name]
 
+    # Infrastructure summaries are excluded from the test badges. Check each
+    # edition against its tasks so missing or swapped summaries remain visible.
+    if "steps" in tables and "tests" in tables:
+        def membership(rows):
+            return Counter((version, row["title"]) for row in rows
+                           for version, bit in zip(labels, row["editions"]) if bit == "1")
+
+        tasks = membership(row for row in tables["steps"] if row["id"].startswith("I_"))
+        summaries = membership(row for row in tables["tests"] if row["group"] == "Infrastructure checks")
+        if tasks != summaries:
+            raise ValueError("Infrastructure summaries do not match the tasks for each edition")
+
     for name in tables:
         options = pages[name + ".html"].editions
         if [o.get("value") for o in options] != labels[::-1]:
@@ -232,7 +247,13 @@ def _check_editions(pages, notes, tables, report):
                 raise ValueError(f"Wrong catalogue totals for PTK {label} in {name}.html")
 
     # Earlier offline readers have release pages only for versions without a manual.
-    complete = "before-1.0.0.html" in pages
+    baseline = pages.get("before-1.0.0.html")
+    complete = baseline is not None
+    if complete:
+        if not {"changes", "bugs"} <= baseline.ids or ("a", "href", "index.html#coverage-baseline") not in baseline.links:
+            raise ValueError("Incomplete baseline page in release history")
+    elif any(f"release-{label}.html" in pages for version, label in zip(versions, labels) if version not in _RELEASE_PAGES):
+        raise ValueError("Missing baseline page in release history")
     for version, label in zip(versions, labels):
         if complete:
             detail = f"release-{label}.html"
@@ -255,7 +276,13 @@ def _check_editions(pages, notes, tables, report):
 def verify(root: Path) -> dict:
     """Check file hashes, HTML navigation, chapters, release history and catalogue data."""
     files = _files(Path(root))
-    versions = {tuple(map(int, match.groups())): name for name in files if (match := _VERSION.fullmatch(name))}
+    versions = {}
+    for name in files:
+        if match := _VERSION.fullmatch(name):
+            version = tuple(map(int, match.groups()))
+            if name != ".".join(map(str, version)) + ".html":
+                raise ValueError(f"Noncanonical manual filename: {name}")
+            versions[version] = name
     labels = _release_labels(_HISTORY.union(versions))
     pages = {name: _Page(name, content, labels) for name, content in files.items() if name.endswith(".html")}
     newest = versions[max(versions)]
