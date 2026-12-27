@@ -18,11 +18,11 @@ from urllib.parse import parse_qs, unquote, urlsplit
 
 _CHAPTERS = {"first-steps", "latency", "platforms", "troubleshooting"}
 # PTK recorded a summary for each minor version, plus these patch releases.
-_PATCHES = {12: 1, 14: 1, 15: 1, 17: 1, 19: 1, 21: 1, 22: 1, 23: 1, 24: 1, 27: 7, 28: 1, 29: 9, 48: 18}
+_PATCHES = {12: 1, 14: 1, 15: 1, 17: 1, 19: 1, 21: 1, 22: 1, 23: 1, 24: 1, 27: 7, 28: 1, 29: 9, 48: 19}
 _HISTORY = {(1, minor, patch) for minor in range(49) for patch in range(_PATCHES.get(minor, 0) + 1)}
 _RELEASE_PAGES = {v: "release-" + ".".join(map(str, v)) + ".html" for v in _HISTORY if v < (1, 29, 0)}
 _VERSION = re.compile(r"(\d+)\.(\d+)\.(\d+)\.html")
-_TABLES = {"steps": (1357, "id"), "tests": (8220, "group")}
+_TABLES = {"steps": (1357, "id"), "tests": (14024, "group")}
 
 
 def _files(root):
@@ -65,10 +65,19 @@ def _files(root):
     return data
 
 
+def _release_labels(versions):
+    """Match compact historical anchors to exact published versions, including newly added manuals."""
+    labels = {"".join(map(str, version)): ".".join(map(str, version)) for version in versions}
+    if len(labels) != len(versions):
+        raise ValueError("Ambiguous release anchors")
+    return labels
+
+
 class _Page(HTMLParser):
-    def __init__(self, name, content):
+    def __init__(self, name, content, release_labels):
         super().__init__()
         self.name = name
+        self.release_labels = release_labels
         self.ids = set()
         self.sections = set()
         self.links = []
@@ -92,13 +101,12 @@ class _Page(HTMLParser):
             self.editions.append(dict(attrs))
         elif tag == "a":
             url = urlsplit(dict(attrs).get("href") or "")
-            if url.path in ("steps.html", "tests.html"):
+            path = unquote(url.path, errors="strict").removeprefix("./")
+            if path in ("steps.html", "tests.html"):
                 query = parse_qs(url.query, keep_blank_values=True)
-                self.catalogue = url.path.removesuffix(".html")
-                if self.release:
-                    pin = query.get("v", [])
-                    if len(pin) != 1 or not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", pin[0]) or (
-                            pin[0].replace(".", "") != self.release):
+                self.catalogue = path.removesuffix(".html")
+                if self.release is not None:
+                    if query.get("v") != [self.release_labels.get(self.release)]:
                         raise ValueError(f"Wrong catalogue edition in {self.name}")
                 else:
                     self.catalogue_links.append((self.catalogue, query.get("v")))
@@ -181,7 +189,9 @@ def _rows(content, name, minimum, key):
             if not isinstance(more, list) or ("additionalFunctions" in row and not more):
                 raise ValueError(f"Invalid test functions in row {index}")
             names = [row.get("function"), *more]
-            if (not all(isinstance(item, str) and re.fullmatch(r"test_[A-Za-z0-9_]+|Test[A-Za-z]+", item)
+            pattern = {"Archive scripts": r"test_[a-z0-9_]+[.]sh", "Terraform plans": r"[a-z][a-z0-9_]*"}.get(
+                row["group"], r"test_[A-Za-z0-9_]+|Test[A-Za-z]+")
+            if (not all(isinstance(item, str) and re.fullmatch(pattern, item)
                         for item in names) or names != sorted(set(names), key=str.casefold)):
                 raise ValueError(f"Invalid test functions in row {index}")
 
@@ -209,7 +219,8 @@ def _check_editions(pages, notes, tables, report):
                 counts[label][name] += bit == "1"
         if latest < _TABLES[name][0]:
             raise ValueError(f"Incomplete current edition in {name}.js")
-        report[name] = latest
+        # The completeness minimum covers all cards, but the badge counts tests only.
+        report[name] = counts[labels[-1]][name]
 
     for name in tables:
         options = pages[name + ".html"].editions
@@ -236,8 +247,9 @@ def _check_editions(pages, notes, tables, report):
 def verify(root: Path) -> dict:
     """Check file hashes, HTML navigation, chapters, release history and catalogue data."""
     files = _files(Path(root))
-    pages = {name: _Page(name, content) for name, content in files.items() if name.endswith(".html")}
-    versions = {tuple(map(int, match.groups())): name for name in pages if (match := _VERSION.fullmatch(name))}
+    versions = {tuple(map(int, match.groups())): name for name in files if (match := _VERSION.fullmatch(name))}
+    labels = _release_labels(_HISTORY.union(versions))
+    pages = {name: _Page(name, content, labels) for name, content in files.items() if name.endswith(".html")}
     newest = versions[max(versions)]
     if max(versions) >= (1, 29, 7) and "install_ptk.py" not in files:
         raise ValueError("Missing public installation tool")

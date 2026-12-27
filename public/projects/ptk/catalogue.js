@@ -11,8 +11,11 @@ const ordinal = releases.indexOf(selected);
 const versionQuery = requested === edition ? '?v=' + edition : '';
 const available = new Map(releases.slice(0, ordinal + 1).map(option => [option.value, option]));
 const stepsMode = Boolean(window.PTK_ROWS[0].id);
+// Keep existing fragments and numeric track keys while accepting either step spelling.
+const stepKey = value => value.toUpperCase().replace(/^A(?=[123]_)/, '');
+const stepLabel = key => /^[123]_/.test(key) ? 'A' + key : key;
 const rows = window.PTK_ROWS.filter(row => row.editions[ordinal] === '1').map(row => stepsMode ? {
-  id: row.id, title: row.title, description: row.description, guide: row.guide,
+  id: stepKey(row.id), title: row.title, description: row.description, guide: row.guide,
   manualCheck: !row.groups.length,
   versions: row.versions.filter(v => v.startsWith('Before') || available.has(v)),
   groups: row.groups.filter(name => row.groupEditions[name][ordinal] === '1'),
@@ -85,14 +88,14 @@ group.add(new Option(stepsMode ? 'All tracks' : 'All groups', ''));
 for (const key of keys) group.add(new Option((stepsMode ? tracks[key] : key) + ' (' + groups.get(key) + ')', key));
 if (!stepsMode) {
   const summaries = groups.get('Infrastructure checks') || 0;
-  const info = summaries ? ' The infrastructure group lists ' + summaries + ' checks separately.' : '';
+  const info = summaries ? ' The infrastructure group lists ' + summaries + ' step summaries separately.' : '';
   document.querySelector('.intro p').textContent =
     'Explore the tests documented for PTK ' + edition + '.' + info +
     ' For the outcome of a particular run, consult its test report.';
 }
-const functionLabel = name => name + '()';
+const functionLabel = name => name.endsWith('.sh') || !/^(?:test_|Test)/.test(name) ? name : name + '()';
 const corpus = rows.map(row => (stepsMode
-  ? [row.id, row.title, row.description, ...row.guide, ...row.groups, ...row.versions]
+  ? [row.id, stepLabel(row.id), row.title, row.description, ...row.guide, ...row.groups, ...row.versions]
   : [row.group, row.title, row.description, functionLabel(row.function),
      ...(row.additionalFunctions || []).map(functionLabel)]).join(' ').toLowerCase());
 const main = document.querySelector('#results');
@@ -113,7 +116,7 @@ function article(row) {
   const card = document.createElement('article');
   if (stepsMode) {
     card.id = row.id;
-    card.append(link(row.id + '  ·  ' + tracks[row.id[0]], '#' + row.id, 'tag'));
+    card.append(link(stepLabel(row.id) + '  ·  ' + tracks[row.id[0]], '#' + row.id, 'tag'));
   } else {
     card.append(element('span', row.group, 'tag'));
   }
@@ -155,11 +158,11 @@ function render(jump = false) {
   const terms = text.toLowerCase().split(/\s+/);
   const exactTitle = !stepsMode && /^"[^"]+"$/.test(text);
   const version = stepsMode && /^(Before )?\d+\.\d+\.\d+$/i.test(text);
-  const identifier = stepsMode && /^[123RI]_\d+[A-Z]?$/i.test(text);
+  const identifier = stepsMode && /^(?:A?[123]|[RI])_\d+[A-Z]?$/i.test(text);
   let hits = rows.filter((row, i) => (!group.value || group.value === keyOf(row)) &&
     (exactTitle ? row.title.toLowerCase() === text.slice(1, -1).toLowerCase() :
       version ? row.versions.includes(text.replace(/^before/i, 'Before')) :
-      identifier ? row.id === text.toUpperCase() : terms.every(term => corpus[i].includes(term))));
+      identifier ? row.id === stepKey(text) : terms.every(term => corpus[i].includes(term))));
   if (!stepsMode && text && !exactTitle) {
     // Surface the matching method of a multi-test command before sorting and paging.
     hits = hits.map(row => {
@@ -171,7 +174,7 @@ function render(jump = false) {
     }).sort(byFunction);
   }
   const last = Math.max(1, Math.ceil(hits.length / pageSize));
-  const target = stepsMode ? hits.findIndex(row => row.id === location.hash.slice(1)) : -1;
+  const target = stepsMode ? hits.findIndex(row => row.id === stepKey(location.hash.slice(1))) : -1;
   if (target >= 0) page = Math.floor(target / pageSize) + 1;
   page = Math.max(1, Math.min(last, page));
   const start = (page - 1) * pageSize;
@@ -180,7 +183,7 @@ function render(jump = false) {
   if (!view.length) main.append(element('p', 'No matches. Choose another group or clear the search.'));
   const checks = !stepsMode && !text && !group.value && groups.get('Infrastructure checks');
   document.querySelector('#count').textContent = checks
-    ? (hits.length - checks).toLocaleString('en') + ' tests · ' + checks + ' infrastructure checks'
+    ? (hits.length - checks).toLocaleString('en') + ' tests · ' + checks + ' step summaries'
     : hits.length.toLocaleString('en') + (hits.length === 1 ? ' match' : ' matches');
   document.querySelector('#position').textContent = 'Page ' + page + ' of ' + last;
   document.querySelector('#prev').disabled = page === 1;

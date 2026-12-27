@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Three PTK studies · Python to Kubernetes</title>
+  <link rel="stylesheet" href="research.css">
+  <script defer src="research.js"></script>
+</head>
+<body>
+<header><nav aria-label="Research">
+  <a class="brand" href="index.html">← PTK manual</a>
+  <a href="#training">Training</a><a href="#placement">Placement</a><a href="#scaling">Scaling</a>
+</nav></header>
+<main>
+  <small>Python to Kubernetes &nbsp; / &nbsp; Research</small>
+  <h1>From training to live predictions</h1>
+  <p>Three studies ask how to run Python tasks, where to put them and when to change capacity.
+    Try the two examples here. They calculate illustrative values locally without contacting a cluster.</p>
+  <section id="training">
+    <small>Article 1 &nbsp; / &nbsp; Training</small>
+    <h2>How should training tasks share resources?</h2>
+    <p>Run the same tomato leaf classification workflow in five layouts. Keep the data and training settings fixed.
+      Compare how separate containers, shared Pods and shared processes affect the time and resources the workflow needs.</p>
+    <p><strong>Goal</strong> &nbsp; Identify which layouts save time or resources while preserving model quality.</p>
+    <ol class="flow" aria-label="Training workflow">
+      <li>Download</li><li>Prepare images</li><li>Train</li><li>Evaluate</li>
+    </ol>
+    <p><a href="https://doi.org/10.1109/ICPADS63350.2024.00069">Article 1 · ICPADS 2024</a> · <a href="https://ieeexplore.ieee.org/document/10763878">IEEE Xplore</a></p>
+  </section>
+  <section id="placement">
+    <small>Article 2 &nbsp; / &nbsp; Cluster placement</small>
+    <h2>Which machines should run the workflow?</h2>
+    <p>Compare five ways to place six tasks. Track how much data moves between machines, how long the workflow runs
+      and how much the cluster costs.</p>
+    <p><strong>Goal</strong> &nbsp; Find a placement that fits the budget and explain when keeping related tasks together helps.</p>
+    <div class="example">
+      <h3>Try an hourly budget</h3>
+      <p>Each worker costs $0.50 per hour in this example. Fixed services add $0.10 per hour to the whole cluster.
+        One worker exactly fits a $0.60 limit. Two cost $1.10.</p>
+      <div class="controls">
+        <label>Workers <output id="workers-value" for="workers">1</output>
+          <input type="range" min="1" max="8" value="1" id="workers"></label>
+        <label>Hourly limit in US cents <output id="budget-value" for="budget">60</output>
+          <input type="range" min="10" max="450" step="5" value="60" id="budget"></label>
+      </div>
+      <div class="meter" aria-hidden="true"><meter id="price" min="0" max="450" value="60"></meter>
+        <meter id="limit" min="0" max="450" value="60"></meter></div>
+      <p class="key">Top bar · Cost &nbsp; / &nbsp; Bottom bar · Limit</p>
+      <output class="result" id="cost" for="workers budget" aria-live="polite">$0.60 per hour · Exactly at the limit.</output>
+      <p class="key">Only the price check is shown. Memory, placement and quota still have to fit.</p>
+    </div>
+    <p><a href="https://doi.org/10.1109/ICPADS70961.2026.00020">Article 2 · ICPADS 2026</a> · <a href="https://ieeexplore.ieee.org/document/11843267">IEEE Xplore</a> · <a href="https://doi.org/10.1109/ICPADS67057.2025.11323138">Poster 1 · ICPADS 2025</a> · <a href="https://ieeexplore.ieee.org/document/11323138/">IEEE Xplore</a></p>
+  </section>
+  <section id="scaling">
+    <small>Article 3 &nbsp; / &nbsp; Stream processing</small>
+    <h2>How should a prediction service handle bursts?</h2>
+    <p>Compare three scaling strategies as galaxy images arrive at different rates. A service can add workers
+      or change the resources given to a worker.</p>
+    <p><strong>Goal</strong> &nbsp; Measure when each strategy keeps up, how long images wait and how much capacity it uses.</p>
+    <div class="example">
+      <h3>Try a horizontal scaling step</h3>
+      <p>This CPU-only example uses an illustrative range of two to six workers. Assume fresh measurements and an eligible change.
+        Increase by half the current count or decrease by one quarter, rounding the change up.
+        A decrease requires CPU and memory use to be strictly below 50% of their respective requests.</p>
+      <div class="controls">
+        <label>Current workers <output for="replicas" id="replicas-value">3</output>
+          <input type="range" id="replicas" min="2" max="6" value="3"></label>
+        <label>Requested change
+          <select id="direction"><option value="up">Increase</option><option value="down">Decrease</option></select></label>
+        <label>CPU use <output id="cpu-value" for="cpu">30%</output>
+          <input type="range" min="0" max="100" id="cpu" value="30"></label>
+        <label>Memory use <output id="memory-value" for="memory">40%</output>
+          <input type="range" min="0" max="100" id="memory" value="40"></label>
+      </div>
+      <ol class="workers" aria-hidden="true" id="boxes"></ol>
+      <output class="result" id="target" for="replicas direction cpu memory" aria-live="polite">3 → 5 workers · Add 2.</output>
+      <p class="key">With five workers and use at 30% and 40%, a decrease gives three. Set either reading to 50% to see why the count stays at five.</p>
+    </div>
+    <p><a href="https://doi.org/10.1109/CloudCom67567.2025.11331409">Article 3 · CloudCom 2025</a> · <a href="https://ieeexplore.ieee.org/document/11331409">IEEE Xplore</a></p>
+  </section>
+  <noscript>Enable JavaScript to adjust either example. The worked values above also apply offline.</noscript>
+  <footer><a href="index.html">Return to the manual</a></footer>
+</main>
+</body>
+</html>

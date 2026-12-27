@@ -27,7 +27,20 @@ The site presents doctoral research in cloud and distributed systems, PTK, earli
 
 Keep YAML indentation intact. The existing theme, animations and colour palettes are retained. The [upstream guide](docs/astro-monograph.md) describes the original theme.
 
-Publication statuses were reviewed on 28 November 2026. The ICPADS 2026 full paper is accepted and was presented in Tokyo on 24 November 2026; add its proceedings record only when the publication details are verified. Doctoral study is ongoing. University Assistant employment ran from January 2022 to February 2026 and is listed separately from ongoing doctoral research.
+Doctoral study is ongoing. University Assistant employment ran from January 2022 to February 2026 and is listed separately from ongoing doctoral research.
+
+## PTK publications
+
+| Published work | Venue | Record |
+| --- | --- | --- |
+| Python to Kubernetes: A Programming and Resource Management Framework for Compute- and Data-intensive Applications | ICPADS 2024 | [DOI](https://doi.org/10.1109/ICPADS63350.2024.00069) · [IEEE Xplore](https://ieeexplore.ieee.org/document/10763878) |
+| Provisioning of Kubernetes Clusters for Task-Based Python Applications | ICPADS 2025, extended poster | [DOI](https://doi.org/10.1109/ICPADS67057.2025.11323138) · [IEEE Xplore](https://ieeexplore.ieee.org/document/11323138/) |
+| Hybrid Reactive Autoscaling for Task-Based Pipelines on Kubernetes | CloudCom 2025 | [DOI](https://doi.org/10.1109/CloudCom67567.2025.11331409) · [IEEE Xplore](https://ieeexplore.ieee.org/document/11331409) |
+| Application-Aware Kubernetes Cluster Provisioning and Task Placement | ICPADS 2026 | [DOI](https://doi.org/10.1109/ICPADS70961.2026.00020) · [IEEE Xplore](https://ieeexplore.ieee.org/document/11843267) |
+
+Andrey Nagiyev, Enes Bajrovic and Siegfried Benkner authored all four publications. The ICPADS 2026 paper was [presented in Tokyo on 24 November 2026](https://www.cloud-conf.net/icpads2026/program.html).
+
+## Project links
 
 The Projects menu opens `/projects/`. The original `/#projects` section remains available for existing links. The standalone page uses the same contribution and paper records as the homepage. The manual button opens [the PTK reader](https://andrewalscher.github.io/projects/ptk/) directly. PyPI and TestPyPI have separate links. The files under `public/projects/ptk/` mirror [ptk_docs](https://github.com/AndrewAlscher/ptk_docs). Refresh the directory from the same verified build and run `python -I public/projects/ptk/verify_site.py` before deployment. Update public destinations under `ptk` in `src/data/projects.yaml`.
 
