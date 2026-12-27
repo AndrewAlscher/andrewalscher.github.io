@@ -145,6 +145,8 @@ code.wheel-hash{overflow-wrap:anywhere;white-space:normal}
  #coverage .coverage-jumps{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:15px;font-weight:600}
  #coverage .coverage-scroll{--window:min(65vh,36rem);isolation:isolate;overflow:auto;max-height:var(--window);border:1px solid var(--line);border-radius:8px}
  /* A fragment jump scrolls both the page and the table. Leave room for the header above the final rows. */
+ #coverage summary{display:list-item;padding:4px 0;cursor:pointer;color:var(--green);font:600 1rem/1.45 system-ui;text-transform:none;letter-spacing:normal}
+ #coverage summary:focus-visible{outline:2px solid currentColor;outline-offset:2px}
  #coverage tbody a{scroll-margin-top:3rem}
  #coverage #coverage-selected{scroll-margin-top:max(3rem,calc(var(--window) - 7rem))}
  #coverage #coverage-baseline{scroll-margin-top:max(3rem,calc(var(--window) - 4rem))}
