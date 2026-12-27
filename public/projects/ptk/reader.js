@@ -2,17 +2,18 @@ const search = document.querySelector('#search');
 const links = [...document.querySelectorAll('aside nav a')];
 const chapters = [...document.querySelectorAll('main section')];
 const editions = document.querySelector('#versions');
-if (editions) {
-  const currentVersion = editions.value;
-  const api = editions.hasAttribute('data-api');
-  const overview = editions.hasAttribute('data-release');
+// The pre-release history has searchable sections but no package version selector.
+if (search && chapters.length) {
+  const currentVersion = editions?.value;
+  const api = editions?.hasAttribute('data-api');
+  const overview = !editions || editions.hasAttribute('data-release');
   const contents = document.querySelector('details');
   const narrow = matchMedia('(max-width:760px)');
   const resize = () => { if (contents) contents.open = !narrow.matches; };
   resize();
   narrow.addEventListener('change', resize);
 
-  editions.addEventListener('change', () => {
+  editions?.addEventListener('change', () => {
     const option = editions.selectedOptions[0];
     const target = option.dataset.href || (api ? 'api-' : '') + option.value + '.html';
     const preserve = location.hash === '#releases' ||
@@ -42,14 +43,14 @@ if (editions) {
     }
     links.forEach(link => { link.hidden = !hits.has(link.hash); });
     document.querySelectorAll('nav h2,.intro').forEach(el => { el.hidden = !!query; });
-    const label = api ? ' API results' : ' matching sections';
-    document.querySelector('#count').textContent = query ? (matches ? matches + label : 'No matches. Try a shorter search.') : '';
+    const label = api ? ' API result' : ' matching section';
+    document.querySelector('#count').textContent = query ? (matches ? matches + label + (matches === 1 ? '' : 's') : 'No matches. Try a shorter search.') : '';
     if (query && contents) contents.open = true; else resize();
   }
   search.addEventListener('input', () => { filter(); window.scrollTo(0,0); });
   function focusChapter() {
     const fragment = location.hash || (api ? '#examples' : overview ? '' : '#first-steps');
-    const releases = fragment === '#releases' || fragment.startsWith('#what-changed-');
+    const releases = overview || fragment === '#releases' || fragment.startsWith('#what-changed-');
     const tabs = document.querySelectorAll('.tabs a');
     tabs.forEach(tab => tab.removeAttribute('aria-current'));
     tabs[api ? 1 : releases ? tabs.length - 1 : 0].setAttribute('aria-current', 'page');

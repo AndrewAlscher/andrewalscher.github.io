@@ -1,21 +1,10 @@
 # Python to Kubernetes (PTK)
 
-[**Open the manual**](https://andrewalscher.github.io/projects/ptk/) · [Articles 1–3 and interactive examples](https://andrewalscher.github.io/projects/ptk/research.html) · [Step guides](https://andrewalscher.github.io/projects/ptk/steps.html) · [Test catalogue](https://andrewalscher.github.io/projects/ptk/tests.html) · [Release history](https://andrewalscher.github.io/projects/ptk/#releases)
+[**Open the manual**](https://andrewalscher.github.io/projects/ptk/) · [Task guides](https://andrewalscher.github.io/projects/ptk/steps.html) · [Test catalogue](https://andrewalscher.github.io/projects/ptk/tests.html) · [Release history](https://andrewalscher.github.io/projects/ptk/#releases)
 
 PTK turns a graph of Python tasks into a Kubernetes deployment. You can run the same tasks locally, check their dependencies and compare placement plans before allocating a cluster.
 
-## Research checks in PTK 1.48.19
-
-| Publication | Conference | DOI | Publisher |
-| --- | --- | --- | --- |
-| Article 1 | ICPADS 2024 | [10.1109/ICPADS63350.2024.00069](https://doi.org/10.1109/ICPADS63350.2024.00069) | [IEEE Xplore](https://ieeexplore.ieee.org/document/10763878) |
-| Article 2 | ICPADS 2026 | [10.1109/ICPADS70961.2026.00020](https://doi.org/10.1109/ICPADS70961.2026.00020) | [IEEE Xplore](https://ieeexplore.ieee.org/document/11843267) |
-| Article 3 | CloudCom 2025 | [10.1109/CloudCom67567.2025.11331409](https://doi.org/10.1109/CloudCom67567.2025.11331409) | [IEEE Xplore](https://ieeexplore.ieee.org/document/11331409) |
-| Poster 1 | ICPADS 2025 | [10.1109/ICPADS67057.2025.11323138](https://doi.org/10.1109/ICPADS67057.2025.11323138) | [IEEE Xplore](https://ieeexplore.ieee.org/document/11323138/) |
-
-Use `python -m ptk.research --list` to see the 765 installed checks. The demo builds ten blocks of five policies and counts the pairs that appear consecutively. Its twenty distinct pairs cover all possible transitions within a block. This example uses synthetic data. Use `--describe` to examine a check and `--example` to prepare a local input. A finding calls for review, and a synthetic example cannot replace observed data.
-
-PTK 1.48.19 checks workflow recovery, cluster allocations and stream measurements. Browse 13,089 tests and the available coverage records by release.
+[PTK 1.48.19 release details](https://andrewalscher.github.io/projects/ptk/release-1.48.19.html) include the tasks, bug fixes, tests and available coverage measurements for this version.
 
 ## Run your first example
 
@@ -27,10 +16,11 @@ ptk init hello
 ptk check hello/tasks.py
 ptk run hello/tasks.py
 ptk plan hello/tasks.py --fixture
-python -m ptk.research I_438 --demo
 ```
 
 The first task returns 4. The second doubles it, so the local run prints **8**. The fixture uses sample machines and prices. It creates no cloud resources.
+
+To explore a research check, run `python -m ptk.research I_438 --demo`. The demo arranges five policies in ten blocks and counts which pairs run consecutively. Its twenty distinct pairs cover all possible transitions within a block. It uses synthetic data. Run `python -m ptk.research --list` to see the installed checks.
 
 ## Verify an installation or prepare an offline machine
 
@@ -56,25 +46,26 @@ For a citation, use the [fixed manual edition and signed receipt](https://andrew
 | Install PTK, check platform support or troubleshoot | [First steps](https://andrewalscher.github.io/projects/ptk/#first-steps) |
 | Look up a command and review examples | [CLI reference](https://andrewalscher.github.io/projects/ptk/#ptk-command-list) |
 | Find a Python signature or try a task and a retry | [Python API](https://andrewalscher.github.io/projects/ptk/api-1.48.19.html) |
-| Review Article 2 pilot readiness, trial conditions and reproducibility | [Infrastructure guides I_111–I_155](https://andrewalscher.github.io/projects/ptk/steps.html?v=1.48.19&group=I&page=10) |
+| Explore published studies, citations and two interactive examples | [Research guide](https://andrewalscher.github.io/projects/ptk/research.html) |
+| Review pilot readiness, trial conditions and reproducibility | [Infrastructure guides I_111–I_155](https://andrewalscher.github.io/projects/ptk/steps.html?v=1.48.19&group=I&page=10) |
 | Check whether placement policies processed equivalent work and review sources of bias | [Comparison guides I_156–I_170](https://andrewalscher.github.io/projects/ptk/steps.html?v=1.48.19&group=I#I_156) |
 | Try the installed research checks and inspect a sample policy order | [Trial order I_438](https://andrewalscher.github.io/projects/ptk/steps.html?v=1.48.19&group=I#I_438) |
-| Follow 1357 steps and substeps across three articles, refactoring and infrastructure | [Implementation guides](https://andrewalscher.github.io/projects/ptk/steps.html) |
-| Search 13,089 test descriptions and 935 infrastructure check summaries | [Test catalogue](https://andrewalscher.github.io/projects/ptk/tests.html) |
+| Browse 1357 tasks by track or search for a task ID such as `A2_145` | [Implementation guides](https://andrewalscher.github.io/projects/ptk/steps.html) |
+| Search 13,089 test descriptions and the separate infrastructure task summaries | [Test catalogue](https://andrewalscher.github.io/projects/ptk/tests.html) |
 | Compare statement and branch coverage from before 1.0.0 through 1.48.19 | [Python coverage](https://andrewalscher.github.io/projects/ptk/#coverage) |
-| Check what changed from 1.0.0 through 1.48.19 | [Release history](https://andrewalscher.github.io/projects/ptk/#releases) |
+| Check what changed from [before 1.0.0](https://andrewalscher.github.io/projects/ptk/before-1.0.0.html) through 1.48.19 | [Release history](https://andrewalscher.github.io/projects/ptk/#releases) |
 
-Use the release selector on any page to explore PTK from [1.0.0](https://andrewalscher.github.io/projects/ptk/release-1.0.0.html) onwards. Earlier editions combine the published release notes with the guides available by that release. Each release counts Python test methods, Go test functions, shell test scripts and named Terraform runs from its own source. Tests removed in later releases remain searchable in the editions that contained them. Infrastructure step summaries are separate from the test total.
+Use the release selector in the manual to explore PTK from [1.0.0](https://andrewalscher.github.io/projects/ptk/release-1.0.0.html) onwards. Earlier editions combine the published release notes with the guides available by that release. Each release counts Python test methods, Go test functions, shell test scripts and named Terraform runs from its own source. Tests removed in later releases remain searchable in the editions that contained them. The test total excludes infrastructure task summaries.
 
 In the [test catalogue](https://andrewalscher.github.io/projects/ptk/tests.html), select a release and a group to browse by function name. Paste a name such as `test_core_example_checks_real_workers_failure_gating_and_parent_alias` into the search box, with or without parentheses. Expand an infrastructure check to see the other tests its command runs.
 
-**Full manuals and API references** &nbsp; [1.48.19](https://andrewalscher.github.io/projects/ptk/1.48.19.html) · [1.48.18](https://andrewalscher.github.io/projects/ptk/1.48.18.html) · [1.48.17](https://andrewalscher.github.io/projects/ptk/1.48.17.html) · [1.48.16](https://andrewalscher.github.io/projects/ptk/1.48.16.html) · [1.48.15](https://andrewalscher.github.io/projects/ptk/1.48.15.html) · [1.48.14](https://andrewalscher.github.io/projects/ptk/1.48.14.html) · [1.48.13](https://andrewalscher.github.io/projects/ptk/1.48.13.html) · [1.48.12](https://andrewalscher.github.io/projects/ptk/1.48.12.html) · [1.48.11](https://andrewalscher.github.io/projects/ptk/1.48.11.html) · [1.48.10](https://andrewalscher.github.io/projects/ptk/1.48.10.html) · [1.48.9](https://andrewalscher.github.io/projects/ptk/1.48.9.html) · [1.48.8](https://andrewalscher.github.io/projects/ptk/1.48.8.html) · [1.48.7](https://andrewalscher.github.io/projects/ptk/1.48.7.html) · [1.48.6](https://andrewalscher.github.io/projects/ptk/1.48.6.html) · [1.48.5](https://andrewalscher.github.io/projects/ptk/1.48.5.html) · [1.48.4](https://andrewalscher.github.io/projects/ptk/1.48.4.html) · [1.48.3](https://andrewalscher.github.io/projects/ptk/1.48.3.html) · [1.48.2](https://andrewalscher.github.io/projects/ptk/1.48.2.html) · [1.48.1](https://andrewalscher.github.io/projects/ptk/1.48.1.html) · [1.48.0](https://andrewalscher.github.io/projects/ptk/1.48.0.html) · [1.47.0](https://andrewalscher.github.io/projects/ptk/1.47.0.html) · [1.46.0](https://andrewalscher.github.io/projects/ptk/1.46.0.html) · [1.45.0](https://andrewalscher.github.io/projects/ptk/1.45.0.html) · [1.44.0](https://andrewalscher.github.io/projects/ptk/1.44.0.html) · [1.43.0](https://andrewalscher.github.io/projects/ptk/1.43.0.html) · [1.42.0](https://andrewalscher.github.io/projects/ptk/1.42.0.html) · [1.41.0](https://andrewalscher.github.io/projects/ptk/1.41.0.html) · [1.40.0](https://andrewalscher.github.io/projects/ptk/1.40.0.html) · [1.39.0](https://andrewalscher.github.io/projects/ptk/1.39.0.html) · [1.38.0](https://andrewalscher.github.io/projects/ptk/1.38.0.html) · [1.37.0](https://andrewalscher.github.io/projects/ptk/1.37.0.html) · [1.36.0](https://andrewalscher.github.io/projects/ptk/1.36.0.html) · [1.35.0](https://andrewalscher.github.io/projects/ptk/1.35.0.html) · [1.34.0](https://andrewalscher.github.io/projects/ptk/1.34.0.html) · [1.33.0](https://andrewalscher.github.io/projects/ptk/1.33.0.html) · [1.32.0](https://andrewalscher.github.io/projects/ptk/1.32.0.html) · [1.31.0](https://andrewalscher.github.io/projects/ptk/1.31.0.html) · [1.30.0](https://andrewalscher.github.io/projects/ptk/1.30.0.html) · [1.29.9](https://andrewalscher.github.io/projects/ptk/1.29.9.html) · [1.29.8](https://andrewalscher.github.io/projects/ptk/1.29.8.html) · [1.29.7](https://andrewalscher.github.io/projects/ptk/1.29.7.html) · [1.29.6](https://andrewalscher.github.io/projects/ptk/1.29.6.html) · [1.29.5](https://andrewalscher.github.io/projects/ptk/1.29.5.html) · [1.29.4](https://andrewalscher.github.io/projects/ptk/1.29.4.html) · [1.29.3](https://andrewalscher.github.io/projects/ptk/1.29.3.html) · [1.29.2](https://andrewalscher.github.io/projects/ptk/1.29.2.html) · [1.29.1](https://andrewalscher.github.io/projects/ptk/1.29.1.html) · [1.29.0](https://andrewalscher.github.io/projects/ptk/1.29.0.html)
+**Manuals by release** &nbsp; [1.48.19](https://andrewalscher.github.io/projects/ptk/1.48.19.html) · [1.48.18](https://andrewalscher.github.io/projects/ptk/1.48.18.html) · [1.48.17](https://andrewalscher.github.io/projects/ptk/1.48.17.html) · [1.48.16](https://andrewalscher.github.io/projects/ptk/1.48.16.html) · [1.48.15](https://andrewalscher.github.io/projects/ptk/1.48.15.html) · [1.48.14](https://andrewalscher.github.io/projects/ptk/1.48.14.html) · [1.48.13](https://andrewalscher.github.io/projects/ptk/1.48.13.html) · [1.48.12](https://andrewalscher.github.io/projects/ptk/1.48.12.html) · [1.48.11](https://andrewalscher.github.io/projects/ptk/1.48.11.html) · [1.48.10](https://andrewalscher.github.io/projects/ptk/1.48.10.html) · [1.48.9](https://andrewalscher.github.io/projects/ptk/1.48.9.html) · [1.48.8](https://andrewalscher.github.io/projects/ptk/1.48.8.html) · [1.48.7](https://andrewalscher.github.io/projects/ptk/1.48.7.html) · [1.48.6](https://andrewalscher.github.io/projects/ptk/1.48.6.html) · [1.48.5](https://andrewalscher.github.io/projects/ptk/1.48.5.html) · [1.48.4](https://andrewalscher.github.io/projects/ptk/1.48.4.html) · [1.48.3](https://andrewalscher.github.io/projects/ptk/1.48.3.html) · [1.48.2](https://andrewalscher.github.io/projects/ptk/1.48.2.html) · [1.48.1](https://andrewalscher.github.io/projects/ptk/1.48.1.html) · [1.48.0](https://andrewalscher.github.io/projects/ptk/1.48.0.html) · [1.47.0](https://andrewalscher.github.io/projects/ptk/1.47.0.html) · [1.46.0](https://andrewalscher.github.io/projects/ptk/1.46.0.html) · [1.45.0](https://andrewalscher.github.io/projects/ptk/1.45.0.html) · [1.44.0](https://andrewalscher.github.io/projects/ptk/1.44.0.html) · [1.43.0](https://andrewalscher.github.io/projects/ptk/1.43.0.html) · [1.42.0](https://andrewalscher.github.io/projects/ptk/1.42.0.html) · [1.41.0](https://andrewalscher.github.io/projects/ptk/1.41.0.html) · [1.40.0](https://andrewalscher.github.io/projects/ptk/1.40.0.html) · [1.39.0](https://andrewalscher.github.io/projects/ptk/1.39.0.html) · [1.38.0](https://andrewalscher.github.io/projects/ptk/1.38.0.html) · [1.37.0](https://andrewalscher.github.io/projects/ptk/1.37.0.html) · [1.36.0](https://andrewalscher.github.io/projects/ptk/1.36.0.html) · [1.35.0](https://andrewalscher.github.io/projects/ptk/1.35.0.html) · [1.34.0](https://andrewalscher.github.io/projects/ptk/1.34.0.html) · [1.33.0](https://andrewalscher.github.io/projects/ptk/1.33.0.html) · [1.32.0](https://andrewalscher.github.io/projects/ptk/1.32.0.html) · [1.31.0](https://andrewalscher.github.io/projects/ptk/1.31.0.html) · [1.30.0](https://andrewalscher.github.io/projects/ptk/1.30.0.html) · [1.29.9](https://andrewalscher.github.io/projects/ptk/1.29.9.html) · [1.29.8](https://andrewalscher.github.io/projects/ptk/1.29.8.html) · [1.29.7](https://andrewalscher.github.io/projects/ptk/1.29.7.html) · [1.29.6](https://andrewalscher.github.io/projects/ptk/1.29.6.html) · [1.29.5](https://andrewalscher.github.io/projects/ptk/1.29.5.html) · [1.29.4](https://andrewalscher.github.io/projects/ptk/1.29.4.html) · [1.29.3](https://andrewalscher.github.io/projects/ptk/1.29.3.html) · [1.29.2](https://andrewalscher.github.io/projects/ptk/1.29.2.html) · [1.29.1](https://andrewalscher.github.io/projects/ptk/1.29.1.html) · [1.29.0](https://andrewalscher.github.io/projects/ptk/1.29.0.html)
 
 [Project overview](https://andrewalscher.github.io/projects/) · [PyPI](https://pypi.org/project/python-to-kubernetes-framework/) · [TestPyPI](https://test.pypi.org/project/python-to-kubernetes-framework/)
 
 ## Read offline and verify consistency
 
-Choose a printable manual or a searchable offline reader. Extract the whole ZIP, then open `START.html` for the chosen edition. Each archive includes all manuals, Python references, release overviews and both searchable catalogues. Search and the example previews work locally.
+Choose a printable manual or a searchable offline reader. Extract the whole ZIP, then open `START.html` for the chosen edition. Each archive includes all manuals, Python references, release details and both searchable catalogues. Search and the example previews work locally.
 
 | PTK | Print | Read offline |
 | --- | --- | --- |
@@ -142,7 +133,3 @@ python -I verify_site.py
 ```
 
 The verifier checks the [SHA-256 manifest](https://andrewalscher.github.io/projects/ptk/SHA256SUMS), local links, chapters, version pages, release headings and catalogue records. Use a trusted copy of the manifest to check an independently downloaded copy.
-
-The private project runs a second check. It rebuilds the public pages from the PyPI wheels, reviewed guide text and test catalogue, then compares every file against this repository and the portfolio copy. An omitted step, changed release, unexpected file or stale copy fails the comparison. The public repository needs no credentials for the private project.
-
-These pages contain public instructions and reviewed descriptions. Study data, private implementation files and unpublished measurements stay outside this repository.

@@ -138,3 +138,44 @@ dd{margin:4px 0 12px;color:var(--text)}
 .release-detail[open] summary{margin-bottom:1rem}
 code.wheel-hash{overflow-wrap:anywhere;white-space:normal}
 @media print{.release-detail:not([open]){display:none}}
+#coverage tbody th span{display:block;color:var(--green);font-size:.9em}
+#coverage [aria-current]>*{background:var(--mint)}
+#coverage [aria-current] th{box-shadow:inset 4px 0 var(--green)}
+@media screen{
+ #coverage .coverage-jumps{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:15px;font-weight:600}
+ #coverage .coverage-scroll{--window:min(65vh,36rem);isolation:isolate;overflow:auto;max-height:var(--window);border:1px solid var(--line);border-radius:8px}
+ /* A fragment jump scrolls both the page and the table. Leave room for the header above the final rows. */
+ #coverage tbody a{scroll-margin-top:3rem}
+ #coverage #coverage-selected{scroll-margin-top:max(3rem,calc(var(--window) - 7rem))}
+ #coverage #coverage-baseline{scroll-margin-top:max(3rem,calc(var(--window) - 4rem))}
+ #coverage table{display:table;overflow:visible;width:100%;border-collapse:separate;border-spacing:0;line-height:1.45;font-variant-numeric:tabular-nums}
+ #coverage th,#coverage td{min-width:0;border:0;border-bottom:1px solid var(--line);vertical-align:middle}
+ #coverage th:first-child{position:sticky;left:0;min-width:6.25rem;border-right:1px solid var(--line)}
+ #coverage thead th{position:sticky;top:0;z-index:1;white-space:nowrap;box-shadow:0 1px var(--line)}
+ #coverage thead th:first-child{z-index:2}
+ #coverage tr>:nth-child(n+2):nth-child(-n+4){text-align:right;white-space:nowrap}
+ #coverage tr>:last-child{min-width:13rem}
+ #coverage tbody tr:last-child>*{border-bottom:0}
+ #coverage td{color:var(--text)}
+ #coverage strong{color:var(--ink);font-size:1.08em}
+ #coverage tr:target,#coverage tr:focus-visible{outline:2px solid var(--green);outline-offset:-2px}
+}
+@media print{
+ #coverage .coverage-jumps{display:none}
+ #coverage thead{display:table-header-group}
+ #coverage th:first-child{width:15%}
+ #coverage th:nth-child(2){width:11%}
+ #coverage th:last-child{width:30%}
+}
+.bug-scroll { overflow-x: auto; margin: 1rem 0; }
+.bug-scroll table { display: table; width: 100%; margin: 0; }
+.bug-scroll th, .bug-scroll td { vertical-align: top; }
+.bug-scroll td:first-of-type { min-width: 17rem; }
+.bug-scroll th[scope="row"] { white-space: nowrap; }
+.bug-scroll tr:target { outline: 2px solid currentColor; outline-offset: -2px; }
+.release-link { font-weight: 650; }
+@media print {
+ .bug-scroll { overflow: visible; }
+ .bug-scroll td:first-of-type { min-width: 0; }
+ .bug-scroll tr { break-inside: avoid; }
+}

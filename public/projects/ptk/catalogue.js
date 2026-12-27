@@ -11,9 +11,9 @@ const ordinal = releases.indexOf(selected);
 const versionQuery = requested === edition ? '?v=' + edition : '';
 const available = new Map(releases.slice(0, ordinal + 1).map(option => [option.value, option]));
 const stepsMode = Boolean(window.PTK_ROWS[0].id);
-// Keep existing fragments and numeric track keys while accepting either step spelling.
+// Keep existing fragments and numeric track keys while accepting either task spelling.
 const stepKey = value => value.toUpperCase().replace(/^A(?=[123]_)/, '');
-const stepLabel = key => /^[123]_/.test(key) ? 'A' + key : key;
+const stepLabel = key => /^[123]_\d+[A-Z]?$/i.test(key) ? 'A' + key.toUpperCase() : key;
 const rows = window.PTK_ROWS.filter(row => row.editions[ordinal] === '1').map(row => stepsMode ? {
   id: stepKey(row.id), title: row.title, description: row.description, guide: row.guide,
   manualCheck: !row.groups.length,
@@ -40,7 +40,7 @@ function showEdition() {
   document.querySelector('.brand').href = overview.href = landing;
   steps.href = 'steps.html' + versionQuery;
   tests.href = 'tests.html' + versionQuery;
-  history.href = landing + '#releases';
+  history.href = (selected.dataset.digest ? landing : 'index.html') + '#releases';
   const footer = document.querySelector('footer');
   if (selected.dataset.digest) {
     api.href = 'api-' + edition + '.html';
@@ -57,7 +57,7 @@ function showEdition() {
     footer.replaceChildren(portfolio, ' · ', docs);
   }
   const total = Number(stepsMode ? selected.dataset.steps : selected.dataset.tests);
-  const label = stepsMode ? 'steps and substeps' : 'documented tests';
+  const label = stepsMode ? 'tasks' : 'documented tests';
   document.querySelector('.intro small').textContent =
     'PTK ' + edition + ' \u00a0 / \u00a0 ' + total.toLocaleString('en') + ' ' + label;
 }
@@ -88,7 +88,7 @@ group.add(new Option(stepsMode ? 'All tracks' : 'All groups', ''));
 for (const key of keys) group.add(new Option((stepsMode ? tracks[key] : key) + ' (' + groups.get(key) + ')', key));
 if (!stepsMode) {
   const summaries = groups.get('Infrastructure checks') || 0;
-  const info = summaries ? ' The infrastructure group lists ' + summaries + ' step summaries separately.' : '';
+  const info = summaries ? ' The infrastructure group lists ' + summaries + ' task summaries separately.' : '';
   document.querySelector('.intro p').textContent =
     'Explore the tests documented for PTK ' + edition + '.' + info +
     ' For the outcome of a particular run, consult its test report.';
@@ -146,8 +146,8 @@ function article(row) {
     if (!row.groups.length) links.append(element('span', row.manualCheck
       ? 'Manual compatibility check' : 'No linked tests documented for this version.'));
     for (const v of row.versions) {
-      if (v.startsWith('Before')) links.append(element('span', v));
-      else links.append(link('PTK ' + v, manual(available.get(v)) + '#what-changed-in-' + v.replaceAll('.', '')));
+      if (v === 'Before 1.0.0') links.append(link(v, 'before-1.0.0.html'));
+      else links.append(link('PTK ' + v, 'release-' + v + '.html'));
     }
     card.append(links);
   }
@@ -183,7 +183,7 @@ function render(jump = false) {
   if (!view.length) main.append(element('p', 'No matches. Choose another group or clear the search.'));
   const checks = !stepsMode && !text && !group.value && groups.get('Infrastructure checks');
   document.querySelector('#count').textContent = checks
-    ? (hits.length - checks).toLocaleString('en') + ' tests · ' + checks + ' step summaries'
+    ? (hits.length - checks).toLocaleString('en') + ' tests · ' + checks + ' task summaries'
     : hits.length.toLocaleString('en') + (hits.length === 1 ? ' match' : ' matches');
   document.querySelector('#position').textContent = 'Page ' + page + ' of ' + last;
   document.querySelector('#prev').disabled = page === 1;
@@ -216,7 +216,8 @@ function update(next, jump) {
 function restore() {
   const params = new URLSearchParams(location.search);
   group.value = groups.has(params.get('group')) ? params.get('group') : '';
-  query.value = params.get('q') || '';
+  const term = params.get('q') || '';
+  query.value = stepsMode ? stepLabel(term) : term;
   page = parseInt(params.get('page'), 10) || 1;
   render(Boolean(location.hash));
 }

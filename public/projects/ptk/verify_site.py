@@ -196,7 +196,7 @@ def _rows(content, name, minimum, key):
                 raise ValueError(f"Invalid test functions in row {index}")
 
     if key == "id" and len({row[key] for row in rows}) != len(rows):
-        raise ValueError("Duplicate step identifiers")
+        raise ValueError("Duplicate task identifiers")
 
     return rows
 
@@ -231,7 +231,15 @@ def _check_editions(pages, notes, tables, report):
             if any(option.get("data-" + key) != str(n) for key, n in counts[label].items()):
                 raise ValueError(f"Wrong catalogue totals for PTK {label} in {name}.html")
 
+    # Earlier offline readers have release pages only for versions without a manual.
+    complete = "before-1.0.0.html" in pages
     for version, label in zip(versions, labels):
+        if complete:
+            detail = f"release-{label}.html"
+            required = {"releases", notes[version], "changes", "bugs", "coverage", "installation"}
+            if detail not in pages or not required <= pages[detail].ids:
+                raise ValueError(f"Missing release details for PTK {label}")
+            pages[detail].check_catalogues(label, counts[label])
         if version in _RELEASE_PAGES:
             target = _RELEASE_PAGES[version]
             if target not in pages or not {"releases", notes[version]} <= pages[target].ids:
@@ -302,7 +310,7 @@ def main(argv=None):
         print(f"Verification failed. {error}", file=sys.stderr)
 
         return 1
-    print("Verified {files} files and {versions} manuals, {steps} steps and {tests} checks. "
+    print("Verified {files} files and {versions} manuals, {steps} tasks and {tests} checks. "
           "Latest PTK version {latest}.".format(**report))
 
     return 0
