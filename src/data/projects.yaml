@@ -24,9 +24,6 @@ items:
     status: "Research"
     featured: true
     links:
-      - label: "Paper (DOI)"
-        url: "https://doi.org/10.1109/ICPADS63350.2024.00069"
-        icon: "tvzjrcxe"
       - label: "ICPADS 2024 on IEEE Xplore"
         url: "https://ieeexplore.ieee.org/document/10763878"
         icon: "tvzjrcxe"
@@ -51,17 +48,11 @@ items:
     status: "Research"
     featured: true
     links:
-      - label: "ICPADS 2026 paper (DOI)"
-        url: "https://doi.org/10.1109/ICPADS70961.2026.00020"
-        icon: "tvzjrcxe"
       - label: "ICPADS 2026 on IEEE Xplore"
         url: "https://ieeexplore.ieee.org/document/11843267"
         icon: "tvzjrcxe"
       - label: "ICPADS 2026 program"
         url: "https://www.cloud-conf.net/icpads2026/program.html"
-        icon: "tvzjrcxe"
-      - label: "ICPADS 2025 extended poster (DOI)"
-        url: "https://doi.org/10.1109/ICPADS67057.2025.11323138"
         icon: "tvzjrcxe"
       - label: "ICPADS 2025 poster on IEEE Xplore"
         url: "https://ieeexplore.ieee.org/document/11323138/"
@@ -86,9 +77,6 @@ items:
     status: "Research"
     featured: true
     links:
-      - label: "Paper (DOI)"
-        url: "https://doi.org/10.1109/CloudCom67567.2025.11331409"
-        icon: "tvzjrcxe"
       - label: "IEEE Xplore"
         url: "https://ieeexplore.ieee.org/document/11331409"
         icon: "tvzjrcxe"

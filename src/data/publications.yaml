@@ -10,9 +10,8 @@ items:
     type: "Conference paper"
     status: "Published"
     presentation: "Presented in Tokyo on 24 November 2026."
+    doi: "10.1109/ICPADS70961.2026.00020"
     links:
-      - label: "Paper (DOI)"
-        url: "https://doi.org/10.1109/ICPADS70961.2026.00020"
       - label: "IEEE Xplore"
         url: "https://ieeexplore.ieee.org/document/11843267"
       - label: "Conference program"
@@ -24,9 +23,8 @@ items:
     year: 2025
     type: "Extended poster"
     status: "Published"
+    doi: "10.1109/ICPADS67057.2025.11323138"
     links:
-      - label: "Paper (DOI)"
-        url: "https://doi.org/10.1109/ICPADS67057.2025.11323138"
       - label: "IEEE Xplore"
         url: "https://ieeexplore.ieee.org/document/11323138/"
       - label: "University record"
@@ -38,9 +36,8 @@ items:
     year: 2025
     type: "Conference paper"
     status: "Published"
+    doi: "10.1109/CloudCom67567.2025.11331409"
     links:
-      - label: "Paper (DOI)"
-        url: "https://doi.org/10.1109/CloudCom67567.2025.11331409"
       - label: "IEEE Xplore"
         url: "https://ieeexplore.ieee.org/document/11331409"
       - label: "University record"
@@ -52,9 +49,8 @@ items:
     year: 2024
     type: "Conference paper"
     status: "Published"
+    doi: "10.1109/ICPADS63350.2024.00069"
     links:
-      - label: "Paper (DOI)"
-        url: "https://doi.org/10.1109/ICPADS63350.2024.00069"
       - label: "IEEE Xplore"
         url: "https://ieeexplore.ieee.org/document/10763878"
       - label: "University record"
