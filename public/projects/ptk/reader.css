@@ -41,9 +41,14 @@ h1,h2,h3,h4{line-height:1.22;letter-spacing:-.024em;text-wrap:pretty}
 h1,.intro h2{font-size:clamp(31px,4vw,46px);margin:7px 0 20px}
 .intro{border-bottom:2px solid #108e78;padding-bottom:8px}
 .intro p{max-width:680px;margin:0 0 20px}
-.stats{flex-wrap:wrap;gap:10px;margin-bottom:20px}
+.stats{align-items:stretch;flex-wrap:wrap;gap:10px;margin-bottom:20px}
+.stats .coverage-scope,.stats .source-counts{flex-basis:100%;font-size:14px;color:var(--text);text-wrap:balance}
+.stats .source-counts strong{display:inline-block;max-width:100%;color:var(--ink);font-weight:600}
 .stats .references{display:flex;flex-basis:100%;flex-wrap:wrap;gap:inherit}
 .stats a,.actions a{display:inline-flex;gap:5px;align-items:center;background:var(--mint);color:var(--green);font-size:14px;border-radius:6px;padding:6px 11px;text-decoration:none}
+.stats>a,.stats .coverage-pair{flex:auto;justify-content:center}
+.stats .coverage-pair{display:flex;gap:inherit;flex-wrap:wrap}
+.stats .coverage-metric{flex:auto;flex-direction:column;gap:0;justify-content:center;line-height:1.45}
 .stats a:hover,.actions a:hover{text-decoration:underline}
 section,article{padding:7px 0 26px;border-bottom:1px solid var(--line)}
 section+.intro{margin-top:44px}
@@ -79,7 +84,7 @@ article:target,article.selected{padding-left:16px;border-left:3px solid var(--gr
 #clear{margin-top:9px}
 @media(max-width:1100px){
  .stats{column-gap:8px}
- .stats>a{padding-inline:7px}
+ .stats>a,.stats .coverage-metric{padding-inline:7px}
  .brand span{display:none}
  .bar,.layout{padding:0 22px}
  .layout{grid-template-columns:228px minmax(0,1fr)}
