@@ -44,18 +44,55 @@ def package(version, profile):
     return PROJECT + ("" if profile == "core" else f"[{profile}]") + "==" + version
 
 
+def _block(page, start, end):
+    """Keep a missing closing tag from borrowing a pin from the next release."""
+    body, closed, _ = page.partition(start)[2].partition(end)
+    require(page.count(start) == 1 and closed and "<section " not in body,
+            "Missing or ambiguous installation information in the manual")
+    return body
+
+
+def _pin(section, start='<code class="wheel-hash">'):
+    digest = _block(section, start, "</code>")
+    require(re.fullmatch("[a-f0-9]{64}", digest), "Invalid release wheel checksum in the manual")
+    return digest
+
+
 def manual(directory, version):
     """Match the fixed example and wheel pin. Never execute commands parsed from HTML."""
-    spec = package(version, "core")
+    command = "python -m pip install " + package(version, "core") + "\n"
     page = (directory / (version + ".html")).read_text(encoding="utf-8")
-    require(f"<title>Python to Kubernetes · PTK {version}</title>" in page
-            and "python -m pip install " + spec + "\n" in page and "\n".join(TUTORIAL) + "\n" in page,
+    first = '<section id="first-steps">'
+    example = _block(page, first, "</section>") if first in page else page
+    require(_block(page, "<title>", "</title>") == f"Python to Kubernetes · PTK {version}"
+            and command in example and "\n".join(TUTORIAL) + "\n" in example,
             "The public manual and installation example disagree")
     anchor = "what-changed-in-" + version.replace(".", "")
-    section = page.partition(f'<section id="{anchor}">')[2].partition("</section>")[0]
-    matches = re.findall(r'<code class="wheel-hash">([a-f0-9]{64})</code>', section)
-    require(len(matches) == 1, "Missing or ambiguous release wheel checksum in the manual")
-    return matches[0]
+    section = _block(page, f'<section id="{anchor}">', "</section>")
+    name = f"release-{version}.html"
+    if 'class="release-link"' in section:
+        require(section.count('class="release-link"') == 1 and f'<a class="release-link" href="{name}">' in section
+                and "wheel-hash" not in section, "The release link and manual disagree")
+        pin = None
+    else:
+        # Older editions put the installation instructions inside the release note.
+        pin = _pin(section)
+    if pin is None or "Published wheel SHA-256" in page:
+        footer = _block(page, "<footer>", "</footer>")
+        published = _pin(footer, "<p>Published wheel SHA-256 <code>")
+        require(footer.count("Published wheel SHA-256") == 1 and footer.count('href="https://pypi.org/project/') == 1
+                and f'<a href="https://pypi.org/project/{PROJECT}/{version}/">PyPI {version}</a>' in footer
+                and pin in (None, published), "The wheel checksum and manual edition disagree")
+        pin = published
+
+    # A standalone manual is sufficient. If the reader includes the details, verify both copies.
+    detail = directory / name
+    if detail.exists():
+        release = detail.read_text(encoding="utf-8")
+        install = _block(release, '<section id="installation">', "</section>")
+        require(_block(release, "<title>", "</title>").endswith(f" · PTK {version}")
+                and command in install and _pin(install) == pin, "The release page and manual disagree")
+    return pin
 
 
 def run(command, cwd, *, online=False):

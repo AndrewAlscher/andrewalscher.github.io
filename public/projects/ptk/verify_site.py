@@ -19,7 +19,7 @@ from urllib.parse import parse_qs, unquote, urlsplit
 
 _CHAPTERS = {"first-steps", "latency", "platforms", "troubleshooting"}
 # PTK recorded a summary for each minor version, plus these patch releases.
-_PATCHES = {12: 1, 14: 1, 15: 1, 17: 1, 19: 1, 21: 1, 22: 1, 23: 1, 24: 1, 27: 7, 28: 1, 29: 9, 48: 23}
+_PATCHES = {12: 1, 14: 1, 15: 1, 17: 1, 19: 1, 21: 1, 22: 1, 23: 1, 24: 1, 27: 7, 28: 1, 29: 9, 48: 24}
 _HISTORY = {(1, minor, patch) for minor in range(49) for patch in range(_PATCHES.get(minor, 0) + 1)}
 _RELEASE_PAGES = {v: "release-" + ".".join(map(str, v)) + ".html" for v in _HISTORY if v < (1, 29, 0)}
 _VERSION = re.compile(r"(\d+)\.(\d+)\.(\d+)\.html")
@@ -151,6 +151,7 @@ class _Page(HTMLParser):
             raise ValueError(f"Wrong catalogue counts in {self.name}")
 
     def check_links(self, files, pages):
+        self.scripts.clear()
         for tag, key, link in self.links:
             url = urlsplit(link)
 
@@ -275,6 +276,20 @@ def _check_editions(pages, notes, tables, report):
 
 def verify(root: Path) -> dict:
     """Check file hashes, HTML navigation, chapters, release history and catalogue data."""
+    return _verify(root, None)
+
+
+def verification_batch():
+    """Retain parsed HTML from the previous verified archive in this batch alone."""
+    previous = {}
+
+    def check(root):
+        return _verify(root, previous)
+
+    return check
+
+
+def _verify(root: Path, previous) -> dict:
     files = _files(Path(root))
     versions = {}
     for name in files:
@@ -284,7 +299,19 @@ def verify(root: Path) -> dict:
                 raise ValueError(f"Noncanonical manual filename: {name}")
             versions[version] = name
     labels = _release_labels(_HISTORY.union(versions))
-    pages = {name: _Page(name, content, labels) for name, content in files.items() if name.endswith(".html")}
+    # Reuse only parsing. Each archive still needs a fresh manifest check,
+    # link and script resolution, chapter checks and catalogue reconciliation.
+    pages = {}
+    current = {}
+    for name, content in files.items():
+        if not name.endswith(".html"):
+            continue
+        page = previous.get((name, content)) if previous is not None else None
+        if page is None or page.release_labels != labels:
+            page = _Page(name, content, labels)
+        pages[name] = page
+        if previous is not None:
+            current[name, content] = page
     newest = versions[max(versions)]
     if max(versions) >= (1, 29, 7) and "install_ptk.py" not in files:
         raise ValueError("Missing public installation tool")
@@ -322,6 +349,9 @@ def verify(root: Path) -> dict:
         report[name] = len(tables[name])
     if max(versions) >= (1, 29, 6):
         _check_editions(pages, notes, tables, report)
+    if previous is not None:
+        previous.clear()
+        previous.update(current)
 
     return report
 
